@@ -229,6 +229,10 @@ const sidebarConfig = [
             id: 'connect/reference/get-call-permission-status',
           },
           {
+            type: 'doc',
+            id: 'connect/reference/get-reach-estimate',
+          },
+          {
             type: 'category',
             label: 'WhatsApp Flow Management',
             collapsed: true,

@@ -132,3 +132,4 @@ The table below refers to the possible values of the "code" parameter, in the re
 | 3052 | Invalid Template Component SubType                                                               |
 | 3053 | Invalid index                                                                                    |
 | 3060 | Template is being deleted. [Learn more](https://www.facebook.com/business/help/2047376461998278) |
+| 3066 | Invalid per-message bid multiplier: `bidSpec.perMessageBidMultiplier` must be greater than 0     |

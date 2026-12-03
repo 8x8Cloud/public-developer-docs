@@ -82,12 +82,14 @@ WhatsApp object description
 | Parameter name    | Parameter type | Description                                                                                                               |
 | :---------------- | :------------- | :------------------------------------------------------------------------------------------------------------------------ |
 | providerErrorCode | string         | WhatsApp's own error code. Only present if there was an error                                                             |
-| pricingCategory   | string         | WhatsApp's pricing category, the same value Meta returns: `marketing`, `utility`, `authentication`, `authentication_international`, or `service` (non-template messages). Only included with sent status, and one of either delivered or read status |
+| pricingCategory   | string         | WhatsApp's pricing category, the same value Meta returns: `marketing`, `marketing_lite_dynamic` (templates with a max price), `utility`, `authentication`, `authentication_international`, or `service` (non-template messages). Only included with sent status, and one of either delivered or read status |
 | templateId        | string         | Template ID used by WhatsApp to deliver the message. Only present for messages sent via the WhatsApp Direct Send API       |
+| price             | number         | **New in v9.** The price WhatsApp reports for the message, as a JSON number (for example `0.06`). Only present for max priced templates, and only on the `delivered_to_recipient` and `read` receipts. The precision WhatsApp reports is kept and trailing zeros are omitted |
+| currency          | string         | **New in v9.** Three-letter ISO 4217 currency code of `price` (for example `EUR`). Always present together with `price` |
 
 > 🚧
 >
-> Please note that unlike Delivery Receipts for the SMS API, the Price object is not sent for Messaging Apps Webhooks.
+> Please note that unlike Delivery Receipts for the SMS API, the Price object is not sent for Messaging Apps Webhooks. The only exception is the `price` and `currency` fields above, which are sent for WhatsApp max priced templates in v9.
 >
 
 > ❗️
@@ -379,6 +381,42 @@ This receipt also comes back from WhatsApp, so the `user` object includes `chann
     "whatsapp": {
       "pricingCategory": "marketing",
       "templateId": "1281032340757288"
+    }
+  }
+}
+```
+
+##### WhatsApp: max priced template, delivered
+
+A template sent with a max price reports `marketing_lite_dynamic` as its pricing category. WhatsApp reports the price of the message on the `delivered_to_recipient` and `read` receipts, so those two carry `price` and `currency` in the `whatsapp` object. The earlier `queued` and `delivered_to_operator` receipts do not.
+
+```json title="Outbound delivery receipt webhook body (v9), WhatsApp max priced template, delivered"
+{
+  "version": 9,
+  "namespace": "ChatApps",
+  "eventType": "outbound_message_status_changed",
+  "description": "ChatApps outbound message delivery receipt",
+  "payload": {
+    "umid": <UNIQUE_MESSAGE_ID>,
+    "batchId": <BATCH_ID>,
+    "clientMessageId": <YOUR_MESSAGE_ID>,
+    "clientBatchId": <YOUR_BATCH_ID>,
+    "subAccountId": <SUBACCOUNT_ID>,
+    "channel": "whatsapp",
+    "user": {
+      "msisdn": <USER_PHONE_NUMBER>,
+      "channelUserId": <WHATSAPP_BSUID>
+    },
+    "status": {
+      "state": "delivered",
+      "detail": "delivered_to_recipient",
+      "timestamp": "2026-12-01T03:14:22.00Z"
+    },
+    "whatsapp": {
+      "pricingCategory": "marketing_lite_dynamic",
+      "templateId": "1281032340757288",
+      "price": 0.06,
+      "currency": "EUR"
     }
   }
 }

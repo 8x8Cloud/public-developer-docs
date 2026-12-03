@@ -90,6 +90,11 @@ Possible error codes returned in the Messaging Apps delivery receipts include:
 | 1052 | Permanent permission already exists | Call permission request cannot be sent because a permanent permission has already been approved by the user for this business account phone number. (WhatsApp: 138017)                              |
 | 1053 | Call permission limit reached       | Call Permission Request limit reached for this business–consumer pair. Further requests are temporarily blocked until a connected call occurs or the rate limit resets. (WhatsApp: 138009)          |
 | 1054 | BSUID Not Supported                 | Business-scoped User ID (BSUID) recipients are not supported for this message.                                                                                                                     |
+| 1055 | Max pricing not enabled             | The template has a max price, but WhatsApp max pricing is not enabled for this subaccount (WhatsApp: 131061)                                                                                       |
+| 1056 | Max price currency mismatch         | The WhatsApp Business Account currency does not match the account currency, so the template max price cannot be applied                                                                            |
+| 1057 | Max price country unsupported       | Max price templates are not supported for recipients in this country (WhatsApp: 131065)                                                                                                            |
+| 1058 | Max price too high                  | The template max price per message exceeds the supported maximum                                                                                                                                   |
+| 1059 | Max price currency unknown          | The WhatsApp Business Account currency is not known yet, so the template max price cannot be applied                                                                                               |
 
 ## Viber Error Codes
 

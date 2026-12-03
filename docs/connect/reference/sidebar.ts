@@ -92,6 +92,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "connect/reference/get-reach-estimate",
+          label: "Get WhatsApp Max Pricing Reach Estimate",
+          className: "api-method get",
+        },
+        {
+          type: "doc",
           id: "connect/reference/get-whatsapp-flows",
           label: "Get WhatsApp Flows",
           className: "api-method get",
