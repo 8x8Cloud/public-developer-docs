@@ -880,6 +880,17 @@
                                 }
                               }
                             }
+                          },
+                          "bidSpec": {
+                            "type": "object",
+                            "description": "WhatsApp max pricing only. Multiplies the template's max price for this message. If omitted, the template's max price is used as is. Ignored for templates without a max price.",
+                            "properties": {
+                              "perMessageBidMultiplier": {
+                                "type": "number",
+                                "description": "Multiplier applied to the template's max price for this message. Must be greater than 0.",
+                                "example": 1.5
+                              }
+                            }
                           }
                         }
                       },
@@ -1309,6 +1320,24 @@
                             ]
                           }
                         ]
+                      }
+                    }
+                  }
+                },
+                "whatsAppTemplateMaxPrice": {
+                  "summary": "WhatsApp Template Message - Max Price",
+                  "value": {
+                    "user": {
+                      "msisdn": "+6512345678"
+                    },
+                    "type": "template",
+                    "content": {
+                      "template": {
+                        "name": "max_pricing_template",
+                        "language": "en",
+                        "bidSpec": {
+                          "perMessageBidMultiplier": 2
+                        }
                       }
                     }
                   }
@@ -3639,6 +3668,28 @@
                             "format": "date-time",
                             "example": "2019-09-26T04:50:47.38Z",
                             "description": "Template last update timestamp"
+                          },
+                          "optimizationSpec": {
+                            "type": "object",
+                            "description": "The max price configured for this template, if one was set. Absent when the template uses Meta's default rate-card pricing. May lag up to an hour behind a very recent price change.",
+                            "properties": {
+                              "bidAmount": {
+                                "type": "number",
+                                "description": "Maximum price per 1,000 deliveries, in the smallest unit of the channel's billing currency.",
+                                "example": 60000
+                              },
+                              "bidCountryMultiplierOverrides": {
+                                "type": "object",
+                                "description": "Per-country multipliers applied to bidAmount, keyed by ISO 3166-1 alpha-2 country code.",
+                                "additionalProperties": {
+                                  "type": "number"
+                                },
+                                "example": {
+                                  "SG": 1.2,
+                                  "ID": 0.8
+                                }
+                              }
+                            }
                           }
                         }
                       }
@@ -4052,6 +4103,28 @@
                     "type": "integer",
                     "example": 300,
                     "description": "Custom time-to-live (TTL) for message delivery in seconds. If a message cannot be delivered within this time, it will be dropped.<br/>Valid ranges: Authentication templates (30-900 seconds or -1 for 30 days), Utility templates (30-43200 seconds or -1 for 30 days), Marketing templates (43200-2592000 seconds).<br/>Default TTL: Authentication=10 minutes (600 seconds), Utility/Marketing=30 days."
+                  },
+                  "optimizationSpec": {
+                    "type": "object",
+                    "description": "Sets a maximum price for this template, overriding Meta's rate-card pricing. Price changes can take up to 1 hour to propagate on Meta's side. Omit to keep rate-card pricing.",
+                    "properties": {
+                      "bidAmount": {
+                        "type": "number",
+                        "description": "Maximum price per 1,000 deliveries, in the smallest unit of the channel's billing currency. Must be greater than 0.",
+                        "example": 60000
+                      },
+                      "bidCountryMultiplierOverrides": {
+                        "type": "object",
+                        "description": "Per-country multipliers applied to bidAmount, keyed by ISO 3166-1 alpha-2 country code. Each value must be greater than 0 and at most 10.",
+                        "additionalProperties": {
+                          "type": "number"
+                        },
+                        "example": {
+                          "SG": 1.2,
+                          "ID": 0.8
+                        }
+                      }
+                    }
                   }
                 },
                 "required": [
@@ -4290,6 +4363,30 @@
                         ]
                       }
                     ]
+                  }
+                },
+                "whatsAppMaxPricingTemplate": {
+                  "summary": "Add WhatsApp Marketing Template with a Max Price",
+                  "value": {
+                    "language": "en_US",
+                    "name": "promo_discount_en_US",
+                    "category": "MARKETING",
+                    "components": [
+                      {
+                        "type": "BODY",
+                        "text": "Hi {{1}}, enjoy 20% off your next order!",
+                        "examples": [
+                          "Ana"
+                        ]
+                      }
+                    ],
+                    "optimizationSpec": {
+                      "bidAmount": 60000,
+                      "bidCountryMultiplierOverrides": {
+                        "SG": 1.2,
+                        "ID": 0.8
+                      }
+                    }
                   }
                 }
               }
@@ -4547,6 +4644,171 @@
           },
           "401": {
             "$ref": "#/paths/~1api~1v1~1accounts~1%7BaccountId%7D~1webhooks/get/responses/401"
+          },
+          "500": {
+            "$ref": "#/paths/~1files~1%7Bfilename%7D/get/responses/500"
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
+    "/api/v1/whatsapp/subaccounts/{subAccountId}/channels/{channelId}/maxPricing/reachEstimate": {
+      "get": {
+        "summary": "Get WhatsApp Max Pricing Reach Estimate",
+        "operationId": "get-reach-estimate",
+        "description": "This endpoint returns Meta's reach estimate for a WhatsApp channel: the expected delivery and cost bounds at the price levels Meta offers, for the given countries and lookback window.",
+        "tags": [
+          "Management API"
+        ],
+        "parameters": [
+          {
+            "name": "subAccountId",
+            "in": "path",
+            "description": "Sub-account identifier",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "channelId",
+            "in": "path",
+            "description": "Channel identifier",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "countries",
+            "in": "query",
+            "description": "Comma-separated list of ISO 3166-1 alpha-2 country codes to estimate reach for",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "ID"
+          },
+          {
+            "name": "dateInterval",
+            "in": "query",
+            "description": "Lookback window for the estimate, passed through to Meta as `date_interval`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "L1D"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "currency": {
+                      "type": "string",
+                      "description": "Currency of the bid and cost amounts",
+                      "example": "IDR"
+                    },
+                    "isEstimate": {
+                      "type": "boolean",
+                      "description": "Whether the returned values are an estimate",
+                      "example": true
+                    },
+                    "levels": {
+                      "type": "array",
+                      "description": "Price levels Meta offers for the given countries and lookback window",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "bidAmount": {
+                            "type": "integer",
+                            "format": "int64",
+                            "description": "Bid amount for this price level, in the smallest unit of the currency",
+                            "example": 351798
+                          },
+                          "users": {
+                            "type": "integer",
+                            "description": "Number of users this estimate is based on",
+                            "example": 1000
+                          },
+                          "deliveriesLowerBound": {
+                            "type": "integer",
+                            "description": "Lower bound of estimated deliveries at this bid amount",
+                            "example": 1
+                          },
+                          "deliveriesUpperBound": {
+                            "type": "integer",
+                            "description": "Upper bound of estimated deliveries at this bid amount",
+                            "example": 201
+                          },
+                          "costLowerBound": {
+                            "type": "number",
+                            "description": "Lower bound of estimated cost at this bid amount",
+                            "example": 229383.02050509
+                          },
+                          "costUpperBound": {
+                            "type": "number",
+                            "description": "Upper bound of estimated cost at this bid amount",
+                            "example": 341909.85066447
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "reach_estimate": {
+                    "value": {
+                      "currency": "IDR",
+                      "isEstimate": true,
+                      "levels": [
+                        {
+                          "bidAmount": 146582,
+                          "users": 1000,
+                          "deliveriesLowerBound": 0,
+                          "deliveriesUpperBound": 0,
+                          "costLowerBound": 0.0,
+                          "costUpperBound": 0.0
+                        },
+                        {
+                          "bidAmount": 351798,
+                          "users": 1000,
+                          "deliveriesLowerBound": 1,
+                          "deliveriesUpperBound": 201,
+                          "costLowerBound": 229383.02050509,
+                          "costUpperBound": 341909.85066447
+                        },
+                        {
+                          "bidAmount": 1172660,
+                          "users": 1000,
+                          "deliveriesLowerBound": 648,
+                          "deliveriesUpperBound": 799,
+                          "costLowerBound": 389106.85127965,
+                          "costUpperBound": 487141.03655887
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/paths/~1api~1v1~1accounts~1%7BaccountId%7D~1webhooks/get/responses/400"
+          },
+          "401": {
+            "$ref": "#/paths/~1api~1v1~1accounts~1%7BaccountId%7D~1webhooks/get/responses/401"
+          },
+          "404": {
+            "$ref": "#/paths/~1files~1%7Bfilename%7D/get/responses/404"
           },
           "500": {
             "$ref": "#/paths/~1files~1%7Bfilename%7D/get/responses/500"
@@ -6009,6 +6271,27 @@
                             "type": "integer",
                             "example": 1,
                             "description": "Indicates the attempt on which the channel was used. For instance, a message delivery may be failed via *Viber* and a fallback channel like *WhatsApp* may be attempted next. In this case, step 1 will contain message details for *Viber* and step 2 will contain the message details for *WhatsApp*."
+                          },
+                          "price": {
+                            "type": "object",
+                            "description": "WhatsApp pricing of the message. Omitted when the message has neither a pricing category nor a reported price.",
+                            "properties": {
+                              "pricingCategory": {
+                                "type": "string",
+                                "description": "WhatsApp's pricing category, the same value Meta returns: `marketing`, `marketing_lite_dynamic` (templates with a max price), `utility`, `authentication`, `authentication_international`, or `service` (non-template messages). Returned for WhatsApp messages only, including before the message is delivered and for sub accounts that hide pricing.",
+                                "example": "marketing_lite_dynamic"
+                              },
+                              "total": {
+                                "type": "number",
+                                "description": "The price WhatsApp reports for the message, as a JSON number (for example `0.06`). Only present for max priced templates that were delivered or read, and never for sub accounts that hide pricing. The precision WhatsApp reports is kept and trailing zeros are omitted.",
+                                "example": 0.06
+                              },
+                              "currency": {
+                                "type": "string",
+                                "description": "Three-letter ISO 4217 currency code of `total` (for example `EUR`). Always present together with `total`.",
+                                "example": "EUR"
+                              }
+                            }
                           }
                         },
                         "required": [
@@ -6031,6 +6314,7 @@
                 },
                 "examples": {
                   "response": {
+                    "summary": "WhatsApp text message, read",
                     "value": {
                       "data": [
                         {
@@ -6055,6 +6339,41 @@
                           "clientMessageId": "client message id",
                           "clientBatchId": "client batch id",
                           "batchId": "c9c01382-38bf-4e27-8962-ae0684ab56c3"
+                        }
+                      ]
+                    }
+                  },
+                  "whatsAppMaxPricedTemplateRead": {
+                    "summary": "WhatsApp max priced template, read",
+                    "value": {
+                      "data": [
+                        {
+                          "umid": "e02eaf2a-7c03-4961-ab59-738de672f6b6",
+                          "subAccountId": "sub_account_id",
+                          "channel": "WhatsApp",
+                          "channelId": "2c8464c9-9a13-4386-a966-663cec6ffa15",
+                          "direction": "Outbound",
+                          "status": {
+                            "state": "read",
+                            "timestamp": "2026-11-27T06:18:04.47Z"
+                          },
+                          "contentType": "Template",
+                          "createdAt": "2026-11-27T06:18:04.26Z",
+                          "step": 1,
+                          "country": "SG",
+                          "user": {
+                            "msisdn": "+658477xxxx",
+                            "channelUserId": "SG.4931276550822137"
+                          },
+                          "content": "**MASKED**",
+                          "clientMessageId": "client message id",
+                          "clientBatchId": "client batch id",
+                          "batchId": "5f0a2b8e-3d47-4c1a-9e6b-2a8d4f7c1e93",
+                          "price": {
+                            "pricingCategory": "marketing_lite_dynamic",
+                            "total": 0.06,
+                            "currency": "EUR"
+                          }
                         }
                       ]
                     }
