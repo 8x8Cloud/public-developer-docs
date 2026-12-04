@@ -36,7 +36,7 @@ To initiate a conversation, you **must** use a **Template Message**.
 
 - **Content:** Can include text, media (image, video, document, location), and interactive buttons (Quick Reply, Call to Action, Copy Code).
 
-- **Impact:** Each template message is charged per delivered message, at the rate for its category and the recipient's market. If the customer replies, they open a 24-hour Customer Service Window.
+- **Impact:** Each template message is charged per delivered message, at the rate for its category and the recipient's market. A marketing template with a [max price](./whatsapp-max-price.md) is the exception: it is charged at Meta's actual cost, never above the max price. If the customer replies, they open a 24-hour Customer Service Window.
 
 ### 2. Template Categories
 

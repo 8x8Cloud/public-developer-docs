@@ -178,5 +178,7 @@ WhatsApp Business pricing is based on a **Per-Message Pricing (PMP)** model. Cha
 
     2. The recipient's WhatsApp phone number **country calling code**.
 
+    A marketing template with a [max price](./whatsapp-max-price.md) does not use the fixed rate. It reports the category `marketing_lite_dynamic`, and Meta charges its actual cost, never above the max price. The price of each message arrives in the [delivery receipt](./whatsapp-max-price.md#delivery-receipts).
+
 - **Volume Tiers:** Volume discounts are available for `utility` and `authentication` categories. They are not available for `service` messages. As your monthly message volume increases, you move into higher tiers with lower per-message rates.
   

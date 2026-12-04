@@ -32,7 +32,7 @@ A quick reference for the common terminology used in this documentation.
 |**WABA**|**WhatsApp Business Account.** The specific account within your Meta Business Portfolio that holds your phone numbers, templates, and quality ratings.|
 |**WhatsApp Business Platform**|The overall Meta service and infrastructure that businesses use to connect to WhatsApp.|
 |**Meta Cloud API**|The specific Meta-hosted API that 8x8 integrates with to provide the WhatsApp service. All functionality described in this documentation is based on the Cloud API.|
-|**MM Lite API**|A specialized, high-throughput Meta API for marketing messages. This is a separate Meta product and is **not** part of the 8x8 integration described in this documentation.|
+|**Marketing Messages API (formerly MM Lite)**|A Meta API for marketing templates. 8x8 uses it to send templates with a max price. See [WhatsApp Max Price for Marketing Messages](./whatsapp-max-price.md).|
 |**Template Message**|A pre-approved message (in a specific `category`) required to initiate a conversation with a user or reply outside the 24-hour window.|
 |**Interactive Message**|A "freeform" (non-template) message that can only be sent *inside* the 24-hour window. Includes text, media, buttons, and lists.|
 |**Customer Service Window**|The 24-hour period after a user sends a message, during which you can reply with freeform Interactive Messages. From October 1, 2026, these replies are charged as service messages, after the monthly free tier.|

@@ -93,6 +93,7 @@ const sidebarConfig = [
           },
           'connect/docs/whatsapp/whatsapp-business-scoped-user-ids',
           'connect/docs/whatsapp/whatsapp-direct-send',
+          'connect/docs/whatsapp/whatsapp-max-price',
           'connect/docs/whatsapp/whatsapp-business-app-coexistence',
           'connect/docs/whatsapp/advanced-capabilities',
           'connect/docs/whatsapp/scenarios-tutorials',

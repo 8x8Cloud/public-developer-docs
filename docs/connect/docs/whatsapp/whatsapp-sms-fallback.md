@@ -433,7 +433,7 @@ For non-urgent messages (marketing, updates):
 
 ### Does SMS fallback cost extra?
 
-Yes. SMS fallback will incur standard SMS pricing in addition to the WhatsApp message attempt. The WhatsApp message attempt is charged even if it fails, and the fallback SMS is charged separately.
+Yes. The fallback SMS is charged at standard SMS pricing. 8x8 does not charge a WhatsApp message that fails, so you pay only for the SMS.
 
 ### Can I fallback to multiple channels (WhatsApp → Viber → SMS)?
 

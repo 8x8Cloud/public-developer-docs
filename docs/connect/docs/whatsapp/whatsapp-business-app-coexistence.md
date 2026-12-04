@@ -28,8 +28,8 @@ Every WhatsApp channel in 8x8 Connect carries a tag that tells you which sending
 | Channel Tag | Where You Can Send From | What It Means |
 | :--- | :--- | :--- |
 | **Cloud API** | Platform only | Standard WhatsApp Cloud API for all template messages (Marketing, Utility, Authentication). The WhatsApp mobile app cannot be used with this number. |
-| **MM Lite API** | Platform only | Optimized MM Lite API for Marketing templates; Utility and Authentication templates use standard Cloud API. The WhatsApp mobile app cannot be used with this number. |
-| **WhatsApp Business** | Platform and phone | Coexistence. You can use 8x8 Connect for automation **and** the WhatsApp Business mobile app to chat directly with customers on the same number. |
+| **MM Lite API** | Platform only | Marketing templates use Meta's Marketing Messages API (formerly MM Lite). Marketing templates on this API can also have a [max price](./whatsapp-max-price.md). Utility and Authentication templates use standard Cloud API. The WhatsApp mobile app cannot be used with this number. |
+| **WhatsApp Business** | Platform and phone | Coexistence. You can use 8x8 Connect for automation **and** the WhatsApp Business mobile app to chat directly with customers on the same number. Marketing templates sent from the platform can use Meta's Marketing Messages API, including a [max price](./whatsapp-max-price.md). |
 
 A number onboarded through coexistence shows the **WhatsApp Business** tag once the flow completes.
 
@@ -129,6 +129,7 @@ The [24-hour customer service window](/connect/docs/whatsapp/concepts-fundamenta
 | How the Message Is Sent | Chargeable? |
 | :--- | :--- |
 | Template message sent through Cloud API (platform or API) | **Yes.** Charged at standard WhatsApp rates for its category. |
+| Marketing template with a max price, sent from the platform or the API | **Yes.** Charged at Meta's actual cost, never above the max price. See [What You Pay](./whatsapp-max-price.md#what-you-pay). |
 | Message sent manually from the WhatsApp Business app | **No.** Messages sent from the app remain free. |
 | Freeform message sent through Cloud API inside an open customer service window | **Yes.** Charged as a service message, after the monthly free tier. See the [pricing rules for the customer service window](/connect/docs/whatsapp/concepts-fundamentals#pricing--capabilities-within-the-csw). |
 
@@ -141,7 +142,7 @@ Messages sent manually from the WhatsApp Business app are reported under a dedic
 - Authentication
 - Authentication International
 - Marketing
-- Marketing (MM Lite)
+- Marketing (MM Lite): marketing templates sent through Meta's Marketing Messages API (formerly MM Lite)
 - Utility
 - Service
 - **WA Business** (messages sent manually through the WhatsApp Business app)
