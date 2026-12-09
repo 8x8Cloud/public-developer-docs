@@ -32062,15 +32062,15 @@ Retrieves journey data based on the specified criteria.
         }
       ],
       "contact": {
-        "name": "+443335565567",
-        "phoneNumber": "+449988776655",
+        "name": "+15550100125",
+        "phoneNumber": "+15550100126",
         "email": "john.doe@example.com"
       },
       "entryPoint": {
         "type": "user",
         "id": "user-789",
         "name": "Jane Smith",
-        "phoneNumber": "+1234567890",
+        "phoneNumber": "+15550100123",
         "extension": "1001",
         "email": "jane.smith@example.com",
         "loginId": "jsmith",
@@ -32191,6 +32191,7 @@ Same structure as Journeys endpoint, but with transition-specific filters.
           "autoAttendant": null,
           "duration": 0,
           "externalNumber": null,
+          "externalParticipants": [],
           "channel": null,
           "scripts": [],
           "mediaType": "Phone"
@@ -32208,6 +32209,7 @@ Same structure as Journeys endpoint, but with transition-specific filters.
           "autoAttendant": null,
           "duration": 9206,
           "externalNumber": null,
+          "externalParticipants": [],
           "channel": null,
           "scripts": [
             {
@@ -32258,6 +32260,7 @@ Same structure as Journeys endpoint, but with transition-specific filters.
           "autoAttendant": null,
           "duration": 0,
           "externalNumber": null,
+          "externalParticipants": [],
           "channel": {
             "id": "ch-voice-1",
             "name": "Voice",
@@ -32282,12 +32285,17 @@ By default, the API returns all journeys/transitions belonging to your customer 
 
 Filter values are matched exactly and are case-sensitive. Use the value exactly as the API returns it, for example `Inbound` rather than `inbound`, and `Phone` rather than `phone`. The `sortField` and `sortDirection` request fields are case-sensitive too, and accept only their documented uppercase values.
 
+Where an object has both an `id` and a `name`, prefer filtering by `id`: ids stay the same when an object is renamed.
+
+Filters on the same agent, queue, ring group, auto attendant or contact must all match the **same** one. For example, `agents.name` together with `agents.group.id` returns a journey only if one agent has both that name and that group, not if one agent has the name and another agent on the journey has the group. The same applies to `agents.*` with `agents.site.*`, `queues.*` with `queues.site.*`, `ringGroups.*` with `ringGroups.site.*`, and to the transition equivalents, such as `transitions.agents.name` with `transitions.agents.site.id`, which must match the same agent on the same transition. Filters on different entities, for example `agents.name` and `queues.name`, are matched independently.
+
 ### Journey Filters
 
 | Filter Name                    | Description                              | Example Values                                                         |
 |--------------------------------|------------------------------------------|------------------------------------------------------------------------|
 | `agents.department`            | Filter by agent department               | `["Customer Support"]`                                                 |
 | `agents.email`                 | Filter by agent email address            | `["john.doe@example.com"]`                                             |
+| `agents.id`                    | Filter by agent IDs (exact match)        | `["user-123"]`                                                         |
 | `agents.group.id`              | Filter by agent group IDs                | `["group1", "group2"]`                                                 |
 | `agents.group.name`            | Filter by agent group names              | `["Team A", "Team B"]`                                                 |
 | `agents.name`                  | Filter by agent names                    | `["John Doe", "Jane Smith"]`                                           |
@@ -32297,14 +32305,14 @@ Filter values are matched exactly and are case-sensitive. Use the value exactly 
 | `aiAgentInformation.toolsUsedSuccessfully.name` | Filter by the name of a tool an AI agent invoked | `["transferToExtension"]`                                              |
 | `contact.email`                | Filter by contact email                  | `["jane.doe@example.com"]`                                             |
 | `contact.name`                 | Filter by contact name                   | `["Jane Doe"]`                                                         |
-| `contact.phoneNumber`          | Filter by contact phone number           | `["+1234567890"]`                                                      |
+| `contact.phoneNumber`          | Filter by contact phone number           | `["+15550100123"]`                                                      |
 | `direction`                    | Filter by journey direction              | `["Inbound", "Outbound", "Internal"]`                                  |
 | `entryPoint.department`        | Filter by entry point department         | `["Sales"]`                                                            |
 | `entryPoint.email`             | Filter by entry point email address      | `["jane.smith@example.com"]`                                           |
 | `entryPoint.extension`         | Filter by entry point extension          | `["1001"]`                                                             |
 | `entryPoint.id`                | Filter by entry point ID                 | `["ep-789"]`                                                           |
 | `entryPoint.name`              | Filter by entry point name               | `["Main Support Line"]`                                                |
-| `entryPoint.phoneNumber`       | Filter by entry point phone number       | `["053244122"]`                                                        |
+| `entryPoint.phoneNumber`       | Filter by entry point phone number       | `["+15550100124"]`                                                      |
 | `entryPoint.site.id`           | Filter by entry point site ID            | `["site-123"]`                                                         |
 | `entryPoint.site.name`         | Filter by entry point site name          | `["London Office"]`                                                    |
 | `entryPoint.type`              | Filter by entry point type               | `["cc-channel", "ring-group", "call-queue", "auto-attendant", "user", "ai-studio"]` |
@@ -32316,14 +32324,14 @@ Filter values are matched exactly and are case-sensitive. Use the value exactly 
 | `origin.extension`             | Filter by origin extension               | `["1001"]`                                                             |
 | `origin.id`                    | Filter by origin ID                      | `["user-789"]`                                                         |
 | `origin.name`                  | Filter by origin name                    | `["Jane Smith"]`                                                       |
-| `origin.phoneNumber`           | Filter by origin phone number            | `["+1234567890"]`                                                      |
+| `origin.phoneNumber`           | Filter by origin phone number            | `["+15550100123"]`                                                      |
 | `origin.site.id`               | Filter by origin site ID                 | `["site-123"]`                                                         |
 | `origin.site.name`             | Filter by origin site name               | `["Berlin Office"]`                                                    |
 | `origin.type`                  | Filter by origin type                    | `["user"]`                                                             |
 | `outboundPhoneCodes.listName`  | Filter by outbound phone code list name  | `["JohnDoeInbound"]`                                                   |
 | `outboundPhoneCodes.name`      | Filter by outbound phone code name       | `["No queue"]`                                                         |
 | `outboundPhoneCodes.shortCode` | Filter by outbound phone code short code | `["Unt1"]`                                                             |
-| `outcome`                      | Filter by journey outcome. All values are listed in [Journey Outcomes](#journey-outcomes) | `["Handled", "Abandoned", "Voicemail", "CallbackNoAnswer", "CallbackExpired"]` |
+| `outcome`                      | Filter by journey outcome. All values are listed in [Journey Outcomes](#journey-outcomes) | `["Handled", "Abandoned", "Voicemail", "OutboundNoAnswer", "CallbackNoAnswer", "CallbackExpired"]` |
 | `pbxNames`                     | Filter by PBX names                      | `["pbx1", "pbx2"]`                                                     |
 | `queues.extension`             | Filter by queue extension                | `["2001"]`                                                             |
 | `queues.id`                    | Filter by queue ID                       | `["queue-123"]`                                                        |
@@ -32501,6 +32509,8 @@ Example:
 
 ## Data Models
 
+Journeys are not reprocessed when behaviour changes: a journey keeps the shape and outcome it was recorded with.
+
 ### Journey Data Model
 
 The Journeys Endpoint provides a consolidated view of all customer interactions belonging to the same journey across all 8x8 platforms. Each journey record includes the following structure:
@@ -32524,13 +32534,13 @@ The Journeys Endpoint provides a consolidated view of all customer interactions 
 | `origin`               | origin               | Origin object identifying the 8x8 user who initiated an outbound journey. `null` for inbound and internal journeys.                                                                                                                                                              |
 | `direction`            | string               | Direction of the journey. One of `Inbound`, the contact called into your organization; `Outbound`, an 8x8 user called the contact; or `Internal`, the interaction took place between 8x8 users of your organization.                                                              |
 | `pbxNames`             | string\[]            | PBX names                                                                                                                                                                                                                                                                        |
-| `queues`               | Queue\[]             | Array of queue objects used in the journey                                                                                                                                                                                                                                       |
-| `ringGroups`           | RingGroup\[]         | Array of ring group objects used in the journey                                                                                                                                                                                                                                  |
+| `queues`               | Queue\[]             | Queues the customer's journey went through. On an inbound journey, the queues the customer waited in. On a journey initiated by an agent's outbound call, the outbound queue the agent used to place that call; see [OutboundPhoneCode Object](#outboundphonecode-object). When the journey has a queue callback or voicemail, also the callback or voicemail queue it waited on to be processed. |
+| `ringGroups`           | RingGroup\[]         | Ring groups the customer's journey went through: the ring groups the customer waited in while they rang. |
 | `scheduleHours`        | string\[]            | Distinct array of values for all the IVR `scheduleHours` nodes of the journey. May be `null` when the journey passed through no schedule-hours node, unlike the other array fields, which come back empty.                                                                                                                                                                                                   |
 | `schedules`            | Schedule\[]          | Contact Center script schedule nodes the journey was evaluated against. Always an array, empty when the journey was evaluated against no schedule node. See [Schedule Object](#schedule-object).                                                                                           |
 | `tenantIds`            | string\[]            | Tenant IDs                                                                                                                                                                                                                                                                       |
 | `wrapUpCodes`          | string\[]            | Wrap-up codes applied to the journey                                                                                                                                                                                                                                             |
-| `outboundPhoneCodes`   | OutboundPhoneCode\[] | Outbound phone codes, populated only for Contact Center agent-initiated outbound interactions.                                                                                                                                                                                   |
+| `outboundPhoneCodes`   | OutboundPhoneCode\[] | The outbound phone code of the Contact Center agent's outbound call that initiated the journey. Empty on Inbound journeys and on journeys initiated by a UC user's call. |
 | `aiAgentInformation`   | AiAgentInformation   | AI Studio usage aggregated over the journey: credits consumed and the tools AI agents invoked. The property is omitted for journeys with no AI Studio interaction. See [AiAgentInformation Object](#aiagentinformation-object).                                                                      |
 
 #### Journey Outcomes
@@ -32543,14 +32553,13 @@ journey progresses. An outcome being present therefore does not mean the journey
 | Value            | Description                                                                             |
 |------------------|-----------------------------------------------------------------------------------------|
 | `Handled`        | The journey was handled by an agent. The agents who handled it are listed in the journey's `agents` property. |
-| `Abandoned`      | The journey was abandoned by the customer before being handled by an agent.              |
-| `EndedInScript`  | The journey ended in an IVR script or auto-attendant without reaching an agent.          |
-| `ForwardedToExternalNumber` | The journey was forwarded to an external number without being handled by an agent. |
+| `Abandoned`      | The journey was abandoned by the customer before being handled by an agent. This includes a call that ends in an IVR script or auto attendant without reaching an agent. |
+| `ForwardedToExternalNumber` | The journey was forwarded to an external number, one not provisioned by 8x8, and no agent talked to the customer before the forward. The journey's last steps are `FORWARD → EXTERNAL_CONNECTION → FINISHED`. The outcome does not depend on how long the external leg lasted or whether the number answered. If an agent talked to the customer first, including when that agent then transferred the call to the external number, the outcome stays `Handled`. |
 | `Voicemail`      | The journey terminated with a voicemail from the contact and no agent involved. If the customer spoke to an agent first, the outcome stays `Handled` even when a later transfer ends in voicemail. |
 | `CallbackRequested` | This outcome exists only on active journeys. It is set when no agent has been involved and the journey is currently waiting for a callback. When the journey finishes the outcome becomes `Handled` if an agent interacted with the customer, or `CallbackNoAnswer` or `CallbackExpired` otherwise. See [Contact Center Queue Callback Tracking](#5-contact-center-queue-callback-tracking). |
 | `CallbackNoAnswer` | No agent handled the journey. The customer requested a callback, and the callback was attempted one or more times without the customer answering. |
 | `CallbackExpired` | No agent handled the journey. The customer requested a callback, and the callback expired before any attempt was made to reach the customer. |
-| `OutboundNoAnswer` | No agent handled the journey. An 8x8 user (a Contact Center agent or a Unified Communications user) placed an outbound call to the contact, and the contact never answered: the call was rejected, rang out, failed to connect, or the caller hung up while it was still ringing. The journey goes `OUTBOUND_STARTED` straight to `FINISHED`. Only outbound journeys get this outcome. Journeys recorded before the release keep `Abandoned`. An answered outbound call, including one answered by the contact's voicemail, is `Handled`, and an unanswered Contact Center queue callback stays `CallbackNoAnswer`. |
+| `OutboundNoAnswer` | No agent handled the journey. An 8x8 user (a Contact Center agent or a Unified Communications user) placed an outbound call to the contact, and the contact never answered: the call was rejected, rang out, failed to connect, or the caller hung up while it was still ringing. The journey goes `OUTBOUND_STARTED` straight to `FINISHED`. Only outbound journeys get this outcome. An answered outbound call, including one answered by the contact's voicemail, is `Handled`, and an unanswered Contact Center queue callback stays `CallbackNoAnswer`. |
 | `Other`          | The journey ended with an outcome not covered by the above categories.                  |
 | `UnknownOutcome` | The outcome could not be determined from the available data.                            |
 
@@ -32581,7 +32590,7 @@ journey progresses. An outcome being present therefore does not mean the journey
 | Field       | Type   | Description                                                                                    |
 |-------------|--------|------------------------------------------------------------------------------------------------|
 | `id`        | string | Unique identifier of the interaction                                                           |
-| `direction` | string | Direction of the interaction (e.g. `Inbound`, `Outbound`)                                      |
+| `direction` | string | Direction of the interaction: `Inbound`, `Outbound` or `Internal`. `null` when the platform reports no direction for the interaction |
 | `type`      | string | Type of the interaction. Known values: `Contact Center`, `Unified Communication` (singular, as emitted), `AI Studio`. |
 
 #### Agent Object
@@ -32673,7 +32682,7 @@ The user group attached to the agent or user in the 8x8 Admin Console.
 | Field       | Type   | Description                                                                                                                                                                                     |
 |-------------|--------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `id`        | string | Unique identifier of the queue                                                                                                                                                                  |
-| `name`      | string | Display name of the queue. `null` for a Contact Center queue callback that is still pending, on the transition and in the journey's `queues[]` alike, and populated once the callback interaction reports. |
+| `name`      | string | Display name of the queue. Also populated for callbacks and voicemails waiting in a queue to be processed. |
 | `extension` | string | Queue extension number. **Note:** Contact Center queues do not have extensions, so this field is `null` for Contact Center queues. Only Unified Communications queues have extension values. |
 | `site`      | Site   | Site (branch/office) the queue belongs to.                                                                                                                                                      |
 
@@ -32725,7 +32734,7 @@ In all locations the field is `null` when the underlying entity has no site assi
 
 #### OutboundPhoneCode Object
 
-The outboundPhoneCodes field is populated only for Contact Center agent-initiated outbound interactions.
+The `outboundPhoneCodes` field holds the outbound phone code of the Contact Center agent's outbound call that initiated the journey (an Outbound journey, or an Internal journey initiated by an agent's dial). It is empty on Inbound journeys and on journeys initiated by a UC user's call.
 
 ```json
 {
@@ -32807,7 +32816,7 @@ The `type` field in the entryPoint object is an enum that identifies the type of
 - **ring-group**: The inbound interaction enters through a ring group
 - **auto-attendant**: The inbound interaction enters through a unified communication auto-attendant
 - **user**: The inbound interaction targets a unified communication user directly, bypassing contact center channels. Entry points of this type include additional user details (`email`, `loginId`, `department`) reflecting current Admin Console configuration
-- **ai-studio**: The inbound interaction enters through an AI Studio deploy surface (the customer dialed a number answered by AI Studio). `id` and `phoneNumber` are both the dialed number, mirroring `cc-channel`. `name` is the name of the voice connector the customer dialed, as shown in AI Studio under Deploy > Voice Connectors (for example `Sales Line`, or the default `8x8 Phone`), as it was at the time of the call: renaming a voice connector changes the name on new journeys only. `null` for journeys recorded before AI Studio started reporting the name, or when the dialed number does not match a voice connector. The answering AI agent is reported in `agents` (type `AI`), not on the entry point
+- **ai-studio**: The inbound interaction enters through an AI Studio deploy surface (the customer dialed a number answered by AI Studio). `id` and `phoneNumber` are both the dialed number, mirroring `cc-channel`. `name` is the name of the voice connector the customer dialed, as shown in AI Studio under Deploy > Voice Connectors (for example `Sales Line`, or the default `8x8 Phone`), as it was at the time of the call: renaming a voice connector changes the name on new journeys only. `null` when the dialed number does not match a voice connector. The answering AI agent is reported in `agents` (type `AI`), not on the entry point
 
 #### origin Object
 
@@ -32893,7 +32902,9 @@ transition of that journey. Each transition in the array includes:
 | `ringGroup`         | RingGroup    | Ring group object (if applicable)                                                                                                         |
 | `autoAttendant`     | AutoAttendant| Auto attendant associated with the transition (if applicable). See [AutoAttendant Object](#autoattendant-object).                                        |
 | `duration`          | long         | Duration of this specific transition state in milliseconds                                                                                |
-| `externalNumber`    | string       | External number (if applicable)                                                                                                           |
+| `externalNumber`    | string       | Phone number the interaction was routed or transferred to, usually in E.164 format. On a `FORWARD` or `TRANSFER`, the external number the interaction was handed to. On an `EXTERNAL_CONNECTION`, the external number connected to the customer. |
+| `externalParticipants` | ExternalParticipant\[] | External phone numbers dialed into a conference and talking to the customer, on a conference `TALKING` (where `externalNumber` is `null`). Only numbers outside your 8x8 account are listed: a user, queue, ring group, auto attendant or call flow of your own account never appears here, and whoever answers through one of them is listed in `agents`. An empty array (`[]`) on every other transition, never `null`. See [ExternalParticipant Object](#externalparticipant-object). |
+| `conference`        | boolean      | Present on every `TALKING`: `true` where two or more parties (agents plus external participants) talk to the customer at the same time, `false` when no conference was detected. Absent on every other transition |
 | `channel`           | Channel      | Contact Center channel the interaction was routed to, on `FORWARD` and `TRANSFER` transitions. `null` on every other transition. See [Channel Object](#channel-object). |
 | `scripts`           | Script\[]    | Ordered list of Contact Center IVR scripts visited by the interaction. Populated only on `IN_SCRIPT` transitions. See [Script Object](#script-object). |
 | `mediaType`         | string       | Media type of the interaction. Values: `Phone`, `Chat`, `Email`, `VoiceMail`. `VoiceMail` is reported for a Contact Center voicemail interaction, see [Contact Center Voicemail Follow-Up Tracking](#4-contact-center-voicemail-follow-up-tracking)                                                                           |
@@ -32945,6 +32956,7 @@ On an `IN_SCRIPT` transition running on an auto attendant, `autoAttendant` is th
   },
   "duration": 5013,
   "externalNumber": null,
+  "externalParticipants": [],
   "channel": null,
   "scripts": [],
   "mediaType": "Phone"
@@ -32968,6 +32980,20 @@ The Channel object identifies a Contact Center channel an interaction was routed
 | `id`       | string | Unique identifier of the channel         |
 | `name`     | string | Display name of the channel              |
 | `tenantId` | string | Tenant identifier the channel belongs to |
+
+#### ExternalParticipant Object
+
+The ExternalParticipant object identifies an external phone number dialed into a conference. It is populated on conference `TALKING` transitions only.
+
+```json
+{
+  "phoneNumber": "+15550000123"
+}
+```
+
+| Field         | Type   | Description                                                                                         |
+|---------------|--------|-----------------------------------------------------------------------------------------------------|
+| `phoneNumber` | string | Phone number of the participant, usually in E.164 format                                            |
 
 #### Script Object
 
@@ -32995,10 +33021,11 @@ A journey can progress through multiple transition states:
 - **OUTBOUND_STARTED**: An outbound interaction initiated by an 8x8 user has started. The `duration` captures the time from initiation until the customer answers (transition to `TALKING`) or the call is abandoned or disconnected (transition to `FINISHED`). It is also used for each dial attempt of a Contact Center queue callback, where it starts when the agent accepts the offered callback and carries the accepting agent in `agents` and the callback queue in `queue`. See [Contact Center Queue Callback Tracking](#5-contact-center-queue-callback-tracking).
 - **IN_SCRIPT**: The customer is interacting with an automated script. For a Contact Center IVR script the scripts visited are listed in `scripts`. For a Unified Communications auto attendant the auto attendant is reported in `autoAttendant`.
 - **WAITING**: The customer is waiting to be handled by an agent. When they are waiting in a queue the queue is reported in `queue`, when a ring group is ringing the ring group is reported in `ringGroup`, and when specific agents are being rung those agents are listed in `agents`.
-- **TALKING**: An agent is talking to the customer. The agent is listed in `agents`.
+- **TALKING**: One or more agents are talking to the customer, listed in `agents`. A new `TALKING` starts whenever someone joins or leaves the call. In a conference, where two or more parties talk to the customer at the same time, `conference` is `true`, `agents` lists every agent on the call and `externalParticipants` lists the external phone numbers dialed in. When the last agent leaves a conference and only external participants remain, the journey continues as `EXTERNAL_CONNECTION`.
 - **HOLD**: An agent has put the interaction on hold, for example while preparing a transfer. The agent who placed the hold is listed in `agents`.
 - **FORWARD**: The system routes the interaction to another destination. The destination can be an agent, listed in `agents`; a queue, in `queue`; a ring group, in `ringGroup`; a Contact Center channel, in `channel`; an auto attendant, in `autoAttendant`; or an external phone number, in `externalNumber`. The `previousAgents`, `previousQueue` and `previousRingGroup` properties describe where the interaction was forwarded from.
-- **TRANSFER**: An agent handling the customer transfers the interaction to another destination. The destination can be another agent, listed in `agents`; a queue, in `queue`; a ring group, in `ringGroup`; a Contact Center channel, in `channel`; an auto attendant, in `autoAttendant`; or an external phone number, in `externalNumber`. The `previousAgents`, `previousQueue` and `previousRingGroup` properties describe where the interaction was transferred from.
+- **TRANSFER**: An agent handling the customer transfers the interaction to another destination. The destination can be another agent, listed in `agents`; a queue, in `queue`; a ring group, in `ringGroup`; a Contact Center channel, in `channel`; an auto attendant, in `autoAttendant`; or an external phone number, in `externalNumber`. The `previousAgents`, `previousQueue` and `previousRingGroup` properties describe where the interaction was transferred from. When an agent or user completes a warm transfer after the person they consulted had answered, the `TRANSFER` names that person in `agents` and no queue or ring group.
+- **EXTERNAL_CONNECTION**: The interaction was transferred or forwarded to an external number, one not provisioned by 8x8, and the customer stayed connected through 8x8 until the call ended. It starts at the `TRANSFER` or `FORWARD` that names the number or, after a conference, when the last agent leaves and only external participants remain. Its `duration` runs until the hang-up, whether or not the external number answered. The number is reported in `externalNumber`. `agents` is always empty: the transition makes no claim about who or what answered, so it is not attributed to any agent and does not count toward handling metrics. A hand-off to a number provisioned by 8x8 has no `EXTERNAL_CONNECTION`.
 - **VOICEMAIL**: The interaction was not answered and reached a mailbox. For a direct-to-user mailbox the dialed user is listed in `agents` when the mailbox owner can be identified, and `agents` is empty otherwise. For a ring group or call queue mailbox no individual agent is listed, and the group is identified by the transition's `ringGroup` or `queue`, so a member who did not answer is not recorded as having taken the voicemail.
 - **FOLLOWUP_PENDING**: A follow-up item is waiting on a queue, either a recorded Contact Center voicemail waiting to be processed or a Contact Center queue callback waiting for an available agent. The queue is reported in `queue` and `duration` is how long it waited. A callback emits one of these per wait, the initial one plus one after every unanswered attempt, while a voicemail emits exactly one. See [Contact Center Voicemail Follow-Up Tracking](#4-contact-center-voicemail-follow-up-tracking) and [Contact Center Queue Callback Tracking](#5-contact-center-queue-callback-tracking).
 - **PROCESSING**: An agent processed the customer's voicemail offline, wrap-up included. The agent is listed in `agents`. See [Contact Center Voicemail Follow-Up Tracking](#4-contact-center-voicemail-follow-up-tracking).
@@ -33039,7 +33066,7 @@ STARTED → IN_SCRIPT → FORWARD → WAITING → FOLLOWUP_PENDING
 outcome: CallbackRequested  finishedTime: null
 ```
 
-`FOLLOWUP_PENDING` carries the callback queue's `id`; its `name` is `null` until the callback is picked up. The journey ends with outcome `Handled` if the customer was reached, `CallbackNoAnswer` if they were dialed but never answered, or `CallbackExpired` if the callback expired before any dial attempt. If the customer had already spoken to an agent before asking for the callback, the outcome is `Handled` while the callback is pending. To find every pending callback, look for `finishedTime: null` with a `FOLLOWUP_PENDING` transition on the callback queue, matched by `transitions.queue.id` because the queue's `name` is `null` until the callback is picked up. Don't rely on the outcome alone. A pending voicemail also ends on `FOLLOWUP_PENDING`, so the queue is what tells the two apart. See [Contact Center Queue Callback Tracking](#5-contact-center-queue-callback-tracking).
+`FOLLOWUP_PENDING` carries the callback queue's `id` and `name`. The journey ends with outcome `Handled` if the customer was reached, `CallbackNoAnswer` if they were dialed but never answered, or `CallbackExpired` if the callback expired before any dial attempt. If the customer had already spoken to an agent before asking for the callback, the outcome is `Handled` while the callback is pending. To find every pending callback, look for `finishedTime: null` with a `FOLLOWUP_PENDING` transition on the callback queue, matched by `transitions.queue.id` or `transitions.queue.name`. Don't rely on the outcome alone. A pending voicemail also ends on `FOLLOWUP_PENDING`, so the queue is what tells the two apart. See [Contact Center Queue Callback Tracking](#5-contact-center-queue-callback-tracking).
 
 ### How long a journey can stay active
 
@@ -33049,13 +33076,17 @@ A journey stays active for at most a fixed time after it starts (`time`), depend
 |---|---|
 | Calls | 8 hours |
 | Contact Center queue callbacks waiting to be made | 30 days |
-| Contact Center voicemails waiting to be processed | 30 days |
+| Contact Center voicemails waiting to be processed | 90 days |
 
 When that time is reached, the journey stops updating.
 
 ### Getting the latest state
 
 Journeys are filtered and sorted only on `time`, the journey start. There is no `updatedTime` field and no "modified since" filter. To get the current state of an active journey, request its original time window again and match it by `journeyId`.
+
+## Merged Journeys
+
+When a Unified Communications or Engage user consults a colleague and then completes a warm transfer to them, or brings them into a conference, the consultation becomes part of the customer's journey: its calls are listed in the customer's `interactions[]`, and it is not returned as a journey of its own. While the call is still in progress, the consultation can briefly be returned as its own journey, which later requests no longer return. A consultation that ends without a transfer or a conference stays its own `Internal` journey.
 
 ## Error Handling
 
@@ -33190,6 +33221,10 @@ Please verify the endpoint against the valid paths listed in the `API Endpoints`
 This error is returned when the HTTP method used in the request does not match the expected method for the endpoint.
 
 Please ensure you are using the correct HTTP method (e.g., POST) as specified in the `API Endpoints` section above.
+
+### Null Filter Value {#nullFilterValue}
+
+This error is returned when a filter's `values` array contains `null`. Every value must be a string.
 
 ## Rate Limiting
 
@@ -33401,6 +33436,7 @@ The response for a journey where an agent processed the message, with the transi
           "autoAttendant": null,
           "duration": 4727,
           "externalNumber": null,
+          "externalParticipants": [],
           "channel": null,
           "scripts": [],
           "mediaType": "Phone"
@@ -33423,6 +33459,7 @@ The response for a journey where an agent processed the message, with the transi
           "autoAttendant": null,
           "duration": 51179,
           "externalNumber": null,
+          "externalParticipants": [],
           "channel": null,
           "scripts": [],
           "mediaType": "VoiceMail"
@@ -33459,6 +33496,7 @@ The response for a journey where an agent processed the message, with the transi
           "autoAttendant": null,
           "duration": 15712,
           "externalNumber": null,
+          "externalParticipants": [],
           "channel": null,
           "scripts": [],
           "mediaType": "VoiceMail"
@@ -33476,6 +33514,7 @@ The response for a journey where an agent processed the message, with the transi
           "autoAttendant": null,
           "duration": 0,
           "externalNumber": null,
+          "externalParticipants": [],
           "channel": null,
           "scripts": [],
           "mediaType": "VoiceMail"
@@ -33511,7 +33550,7 @@ The response for a journey where an agent processed the message, with the transi
    the message is waiting on it, and the processing agent into `agents[]` once the message has been
    processed, so the ordinary journey filters find them. Using `queues.name` with the voicemail queue
    returns both processed and still-pending voicemail journeys. A callback that is still waiting is
-   rolled up the same way, but by id only until it reports, as described in the callback section:
+   rolled up the same way, with its queue named, as described in the callback section:
 
 ```http
 POST /v1/journeys/search
@@ -33587,8 +33626,9 @@ web callbacks are unaffected and behave as before.
 #### Implementation Steps
 
 1. Retrieve the callback timeline, including every wait and every dial attempt. Combine the state with
-   the callback queue by id, since `FOLLOWUP_PENDING` on its own also matches Contact Center voicemail
-   follow-ups, which share the state. Filter on `transitions.queue.id` rather than the name, because a still-pending callback reports the queue id with a `null` name:
+   the callback queue, since `FOLLOWUP_PENDING` on its own also matches Contact Center voicemail
+   follow-ups, which share the state. `transitions.queue.id` and `transitions.queue.name` both match a
+   pending callback:
 
 ```http
 POST /v1/transitions/search
@@ -33635,6 +33675,7 @@ The response for a callback that reached the customer, from the original call's 
           "autoAttendant": null,
           "duration": 28584,
           "externalNumber": null,
+          "externalParticipants": [],
           "channel": null,
           "scripts": [],
           "mediaType": "Phone"
@@ -33657,6 +33698,7 @@ The response for a callback that reached the customer, from the original call's 
           "autoAttendant": null,
           "duration": 13066,
           "externalNumber": null,
+          "externalParticipants": [],
           "channel": null,
           "scripts": [],
           "mediaType": "Phone"
@@ -33693,6 +33735,7 @@ The response for a callback that reached the customer, from the original call's 
           "autoAttendant": null,
           "duration": 3954,
           "externalNumber": null,
+          "externalParticipants": [],
           "channel": null,
           "scripts": [],
           "mediaType": "Phone"
@@ -33729,6 +33772,8 @@ The response for a callback that reached the customer, from the original call's 
           "autoAttendant": null,
           "duration": 6040,
           "externalNumber": null,
+          "externalParticipants": [],
+          "conference": false,
           "channel": null,
           "scripts": [],
           "mediaType": "Phone"
@@ -33746,6 +33791,7 @@ The response for a callback that reached the customer, from the original call's 
           "autoAttendant": null,
           "duration": 0,
           "externalNumber": null,
+          "externalParticipants": [],
           "channel": null,
           "scripts": [],
           "mediaType": "Phone"
@@ -33758,7 +33804,7 @@ The response for a callback that reached the customer, from the original call's 
 }
 ```
 
-The response for a callback that is still waiting, from the original call's `WAITING` onward. The pending `FOLLOWUP_PENDING` reports the callback queue id with a `null` name and a `duration` of `0` in this capture, and no `FINISHED` follows:
+The response for a callback that is still waiting, from the original call's `WAITING` onward. The pending `FOLLOWUP_PENDING` reports the callback queue with its id and name and a `duration` of `0` in this capture, and no `FINISHED` follows:
 
 ```json
 {
@@ -33784,6 +33830,7 @@ The response for a callback that is still waiting, from the original call's `WAI
           "autoAttendant": null,
           "duration": 25741,
           "externalNumber": null,
+          "externalParticipants": [],
           "channel": null,
           "scripts": [],
           "mediaType": "Phone"
@@ -33798,7 +33845,7 @@ The response for a callback that is still waiting, from the original call's `WAI
           "previousRingGroup": null,
           "queue": {
             "id": "queue-callback-123",
-            "name": null,
+            "name": "callback-support",
             "extension": null,
             "site": null
           },
@@ -33806,6 +33853,7 @@ The response for a callback that is still waiting, from the original call's `WAI
           "autoAttendant": null,
           "duration": 0,
           "externalNumber": null,
+          "externalParticipants": [],
           "channel": null,
           "scripts": [],
           "mediaType": "Phone"
@@ -33838,9 +33886,9 @@ POST /v1/journeys/search
 }
 ```
 
-3. List the callbacks still outstanding: filter on the callback queue with `queues.id`, and keep
-   the journeys whose `finishedTime` is `null`. Filter by id, not name, because a waiting
-   callback's queue has a `null` name. Don't filter on the `CallbackRequested` outcome alone: it
+3. List the callbacks still outstanding: filter on the callback queue with `queues.id` (or
+   `queues.name`), and keep the journeys whose `finishedTime` is `null`. Don't filter on the
+   `CallbackRequested` outcome alone: it
    misses a pending callback whose customer had already spoken to an agent, which is already
    `Handled`.
 
@@ -33868,14 +33916,9 @@ POST /v1/journeys/search
   filter built only from the three `Callback*` values returns the callbacks that never reached the
   customer, not all of them.
 - **At journey level the callback queue is rolled up** into the journey's `queues[]` from the moment
-  the callback is waiting on it, and **the answering agent** into `agents[]` once the callback has
-  been picked up, so `queues.name` with the callback queue, or `agents.name`, finds callback
-  journeys. While the callback is still waiting its queue carries the id with a `null` name, on the
-  transition and in `queues[]` alike, because the callback interaction has not reported anything
-  yet. There is one `queues[]` entry per queue: when the callback reports, the named entry replaces
-  the id-only one rather than being added next to it. Listing journeys waiting on a callback queue
-  therefore uses the journey-level `queues.id` filter (or the transition-level
-  `transitions.queue.id`), by id rather than by name.
+  the callback is waiting on it, with its name, and **the answering agent** into `agents[]` once the
+  callback has been picked up, so `queues.name` with the callback queue, or `agents.name`, finds
+  callback journeys, waiting ones included. There is one `queues[]` entry per queue.
 - **An unanswered callback has no journey `agents`, but it does have `queues`.** When every dial attempt goes unanswered (`CallbackNoAnswer`), the dialing agent never spoke to the customer and so is not listed at journey level, while the callback queue still is. Such a journey is not returned by an `agents.name` filter; find it with `queues.name` or `transitions.agents.name`.
 - **`OUTBOUND_STARTED` is not exclusive to callbacks.** It has always been emitted for ordinary
   outbound calls, so filtering on it alone will also return those.
@@ -33909,6 +33952,7 @@ All duration metrics (handling time, wait time, etc.) are provided in millisecon
 - **Phone**: Phone interactions
 - **Chat**: Chat interactions
 - **Email**: Email interactions
+- **VoiceMail**: Contact Center voicemail interactions
 
 ### Interaction Direction
 
