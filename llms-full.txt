@@ -104761,7 +104761,58 @@ There are a some important conditions surrounding this feature.
 
 * IF the 1st participant to join the room is a PSTN participant then the room is always created in US-West (Oregon) DC.
 * IF the region you chose to use is completely down for some reason (this has never happened, the whole DC (AWS/OCI) would need to be unavailable) then it will then get re-directed to another regional DC.
-* For customers who absolutely cannot use a DC other than the chosen one, even in the above 2 circumstances, we are actively working to expose a new API call that will enable customers like yourself to query the DC where the conference is taking place. By using this API call as the conference is initiated, if the conference does start in another region you can detect it and immediately end the conference. You can then destroy the iFrame and display your own suitable message to the user/s and/or then re-attempt to create the conference in the preferred cluster location. The logic in your app is yours to control in that regard.
+* If your meetings must stay in the chosen DC, even in these 2 cases, check the region of each meeting. See [How can I check which region hosts my meeting?](#check-meeting-region).
+
+### How can I check which region hosts my meeting? [region / DC / data residency / X-Jitsi-Region] {#check-meeting-region}
+
+Your app can check the region of the meeting server after each join. If the region is wrong, your app can end the meeting. Your app can then show a message, or try the join again.
+
+The meeting server sends its region to the meeting client in the `X-Jitsi-Region` header. Every regional hostname has one expected value for the region:
+
+| Hostname            | Expected region value |
+| ------------------- | --------------------- |
+| `frankfurt.8x8.vc`  | `eu-central-1`        |
+| `london.8x8.vc`     | `eu-west-2`           |
+| `ashburn.8x8.vc`    | `us-east-1`           |
+| `oregon.8x8.vc`     | `us-west-2`           |
+| `saopaulo.8x8.vc`   | `sa-east-1`           |
+| `mumbai.8x8.vc`     | `ap-south-1`          |
+| `sydney.8x8.vc`     | `ap-southeast-2`      |
+
+If the region value is missing or does not match, treat the check as failed.
+
+#### Check the region with the iFrame API
+
+Your page cannot read the headers of the requests inside the iFrame. The `getDeploymentInfo()` function gives your page the same region value.
+
+Run the check each time that the `videoConferenceJoined` event fires. After a server failure, the meeting can move to a different server. The iFrame then reloads the meeting, and the event fires again.
+
+```javascript
+const DOMAIN = 'frankfurt.8x8.vc';
+const EXPECTED_REGION = 'eu-central-1';
+
+const api = new JitsiMeetExternalAPI(DOMAIN, {
+    roomName: 'vpaas-magic-cookie-YOUR_APP_ID/YOUR_ROOM',
+    jwt: 'YOUR_JWT',
+    parentNode: document.querySelector('#meet')
+});
+
+api.addListener('videoConferenceJoined', async () => {
+    const info = await api.getDeploymentInfo();
+
+    if (info?.region !== EXPECTED_REGION) {
+        api.executeCommand('hangup');
+        api.dispose();
+        // Show your own message to the user here.
+    }
+});
+```
+
+#### What this check does not cover
+
+* The check shows the region of the meeting server and its media bridges.
+* The check does not show the region of recording, transcription, or dial-in. These features run as separate services.
+* If the first participant joins by phone (PSTN), the meeting starts in US-West. See the notes above.
 
 ### Can we restrict the TURN relay to a specific region? [turn / relay / ice / network]
 
