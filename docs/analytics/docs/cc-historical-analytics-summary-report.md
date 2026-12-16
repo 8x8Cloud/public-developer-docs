@@ -378,6 +378,8 @@ The values are local dates and times in the report's `timezone`, not UTC. Write 
 
 Do not use a UTC offset other than `Z`. The API converts such a value to UTC and then reads the result as a local time in `timezone`, which shifts the period. For example, an `end` of `2026-07-31T23:59:59.999-04:00` with `"timezone": "America/New_York"` ends the period at 03:59:59.999 New York time on 1 August, four hours late.
 
+The report definition (`GET /historical-metrics/{id}`) returns `start` and `end` with seconds and exactly three fractional digits and the trailing `Z`, whatever form they were sent in: a `start` sent as `2026-07-01T00:00:00Z` is returned as `2026-07-01T00:00:00.000Z`.
+
 > 🚧 **Summary reports include whole 15-minute intervals only**
 >
 > Summary report data is kept in 15-minute intervals that start at :00, :15, :30 and :45 of each hour. A report includes only the intervals that lie entirely inside `dateRange`: an interval that starts before `start` or ends after `end` is left out. For example, an `end` of `2026-07-31T14:57:33.410Z` gives the same report as an `end` of `2026-07-31T14:45:00.000Z`.
@@ -391,9 +393,9 @@ Do not use a UTC offset other than `Z`. The API converts such a value to UTC and
 This parameter specifies how to aggregate the report data by time intervals. You must use one of the following values: 15m, 30m, hour, day, week, month, year, or none.
 
 * If the assigned parameter value is none, then the report data is not aggregated by time.
-* For date range intervals less than or equal to a week the accepted > - granularities are 15m, 30m, hour, day, or none.
-* For date range intervals less than or equal to a month and but longer than a week the accepted granularities are none, hour, day, or week
-* For date range intervals longer than a month the accepted granularities are none, month, or year
+* For a date range of up to 7 days, the accepted granularities are 15m, 30m, hour, day, or none.
+* For a date range longer than 7 days and up to one calendar month, the accepted granularities are none, hour, day, or week. A date range of exactly one calendar month, such as `2026-07-01T00:00:00.000Z` to `2026-08-01T00:00:00.000Z`, also accepts month and year.
+* For a date range longer than one calendar month, the accepted granularities are none, month, or year.
 
 #### intraDayTimeRange
 
@@ -426,8 +428,8 @@ With the following example can be generated a report which cover activities for 
 ```json
 "dateRange":
 { 
-    "start": "2022-08-05T00:00:00.00Z", 
-    "end": "2022-08-12T00:00:00.00Z" 
+    "start": "2022-08-05T00:00:00.000Z", 
+    "end": "2022-08-12T00:00:00.000Z" 
 },
 "intraDayTimeRange": 
 {
@@ -489,7 +491,11 @@ no filtersingle queuefilter on multiple queuesfilter on multiple queues and mult
 
 *Notes:*
 
-* When filtering by `media`, if the user also wants to filter by phone or email direction, instead of using `{"name": "media", "values": ["Phone"]}`, the phone direction can be specified as follows: `{"name": "media", "values": ["OutboundPhone"]}` or `{"name": "media", "values": ["InboundPhone"]}`, and instead of using `{"name": "media", "values": ["Email"]}`, the email direction can be specified as follows: `{"name": "media", "values": ["OutboundEmail"]}` or `{"name": "media", "values": ["InboundEmail"]}`
+* When filtering by `media`, if the user also wants to filter by phone or email direction, instead of using `{"name": "media", "values": ["Phone"]}`, the phone direction can be specified as follows: `{"name": "media", "values": ["OutboundPhone"]}`, `{"name": "media", "values": ["InboundPhone"]}` or, from CCA 2.16, `{"name": "media", "values": ["InternalPhone"]}`, and instead of using `{"name": "media", "values": ["Email"]}`, the email direction can be specified as follows: `{"name": "media", "values": ["OutboundEmail"]}` or `{"name": "media", "values": ["InboundEmail"]}`
+* From CCA 2.16, `InboundPhone`, `OutboundPhone` and `InternalPhone` add up to `Phone`. `InternalPhone` is accepted by every API version. Like the other direction values, it cannot be combined with its parent value: `{"name": "media", "values": ["Phone", "InternalPhone"]}` is rejected.
+* From CCA 2.16, internal, consultation and verification calls are reported under `InternalPhone`, including a consultation call to an external number, which was reported under `OutboundPhone` before. A filter on `InboundPhone` and `OutboundPhone` therefore covers fewer calls from CCA 2.16 on unless `InternalPhone` is added; `Phone` covers all calls. Earlier periods reach internal, consultation and verification calls only through `Phone`, except consultation calls to an external number, which are under `OutboundPhone`; a report whose date range spans the upgrade mixes both.
+* When a direction value such as `InboundPhone`, `OutboundPhone` or `InternalPhone` is used in the `media` filter and the report also groups by media, each row also carries a `direction` dimension holding the raw direction: `InboundDir`, `OutboundDir` or, from CCA 2.16, `InternalDir`. No direction value reaches voicemail, which is its own media, but when the same filter also holds `VoiceMail`, its rows carry the `direction` dimension too: `InboundDir` from CCA 2.16, none before.
+* The direct outbound counters of the Agent Interactions Call Summary (`directOutbound`, `directOutboundTime` and `avgDirectOutboundTime`) are routing counters, not direction counts: they still count a consultation call to an external number.
 * When creating an `agent-interactions-by-wrap-up-code` report type, and the customer wants to filter by `wrap-up-code`, the filter values should be formatted as follows: `{"name": "wrap-up-code", "values": ["<wrap-up-code-list-id>-<wrap-up-code-item-id>"]}`. The `<wrap-up-code-list-id>` and `<wrap-up-code-item-id>` can be found in the CCA UI detailed reports by adding the 'Wrap Up Code List ID' and 'Wrap Up Code ID' fields to the report. For example: `{"name": "wrap-up-code", "values": ["170-1201"]}`
 
 #### metrics
@@ -749,7 +755,7 @@ The body will be an array as shown below.
 
 * *label*: the value will be the human friendly name of the dimension/metric  
 
-* *value*: the value will be the value of the dimension/metric. This is ALWAYS a string.
+* *value*: the value will be the value of the dimension/metric. This is ALWAYS a string. Date and time values follow the [Date and time format](/analytics/docs/cc-historical-analytics-summary-report#date-and-time-format).
 
 ```json
 [
@@ -914,6 +920,15 @@ The body will be an array as shown below.
 
 ```
 
+#### Date and time format
+
+Date and time values in summary report data have two formats.
+
+* **Interval boundaries**: `startTime`, `endTime` and `date` are always the boundaries of an aggregation interval, so they are returned without seconds, with the offset of the report's timezone: `YYYY-MM-DDTHH:MM±HH:MM` (for example `2022-08-29T00:00-04:00`), or `YYYY-MM-DDTHH:MMZ` when the offset is zero (for example `2022-08-29T00:00Z`). This format is kept as it is for backward compatibility.
+* **Login and logout times**: `loginTime` and `logoutTime` are not interval boundaries, so they use the same format as detailed reports: an [RFC 3339](https://www.rfc-editor.org/rfc/rfc3339) string with seconds and exactly three fractional digits, `YYYY-MM-DDTHH:MM:SS.sss±HH:MM`, with the offset of the report's timezone (for example `2022-08-29T08:30:00.000-04:00`). In API versions 1 to 3 they are in UTC: `YYYY-MM-DDTHH:MM:SS.sssZ` (for example `2022-08-29T12:30:00.000Z`).
+
+See [Date and time format](/analytics/docs/cc-historical-analytics-detailed-report#date-and-time-format) in the CC Historical Analytics Detailed Report for the full rules of that format.
+
 ## 6b. Get Report Download (CSV/XLSX)
 
 > 📘 **Accessing the report Data**
@@ -929,6 +944,12 @@ The body will be an array as shown below.
 > 📘 **Script Paths reports are CSV only**
 >
 > For Script Paths reports the download is always CSV — XLSX is not supported. See [Script Paths Report](#9-script-paths-report).
+>
+>
+
+> 🚧 **An XLSX download holds at most 1,000,000 rows**
+>
+> The 1,000,000 rows include the subtotal and total rows, so a report with slightly fewer data rows can already reach the limit. A larger report gives an XLSX that holds its first 1,000,000 rows, with a notice at the top that the report was truncated, and without the total row and the subtotal of the group the cut falls in (the subtotals of the groups before it stay). The CSV download of the same report holds every data row; a CSV download carries no subtotal or total rows. A detailed report's CSV download stops at 3,000,000 rows.
 >
 >
 
@@ -1315,8 +1336,8 @@ This report provides comprehensive statistics on agent call activity including d
 | `avgDirectOutboundTime` | v1+ | Average time agents spent on outbound calls, excluding outbound queue calls and agent-to-agent calls in the current aggregation interval |
 | `avgHoldTime` | v2+ | Average duration per hold action. Calculated as total Hold Time divided by Number of Holds in the current aggregation interval |
 | `blindTransferToAgent` | v1+ | Total blind transfers initiated and received by agents outside of a queue in the current aggregation interval |
-| `blindTransferToQueue` | v1+ | Total blind transfers to queues initiated by agents in the current aggregation interval |
-| `blindTransfersInitiated` | v1+ | Number of blind transfers performed by agents in the current aggregation interval. Transfer where agent does not speak to recipient first |
+| `blindTransferToQueue` | v1+ | Total blind transfers to queues initiated by agents in the current aggregation interval. From CCA 2.16, a supervisor's transfer of a parked interaction to a queue is not counted for the agent who had it parked. |
+| `blindTransfersInitiated` | v1+ | Number of blind transfers performed by agents in the current aggregation interval. Transfer where agent does not speak to recipient first: to another agent or a queue and, from CCA 2.16, to an 8x8 Telephony extension or number, an external number or a contact center channel. Earlier periods are unchanged. From CCA 2.16, a supervisor's transfer of a parked interaction to a queue is not counted for the agent who had it parked. |
 | `blindTransfersReceived` | v1+ | Number of blind transfers received by agents in the current aggregation interval |
 | `conferenceTime` | v1+ | Total cumulative duration agents spent in multi-party conference calls in the current aggregation interval |
 | `conferences` | v1+ | Total number of conferences in the current aggregation interval |
@@ -1324,7 +1345,7 @@ This report provides comprehensive statistics on agent call activity including d
 | `conferencesEstablishedTime` | v1+ | Total time agents spent in conference calls that they initiated in the current aggregation interval |
 | `conferencesReceived` | v1+ | Total number of conferences (join lines) agents have received in the current aggregation interval |
 | `conferencesReceivedTime` | v1+ | Total time agents spent in conference calls that they received in the current aggregation interval |
-| `consultationsEstablished` | v1+ | Number of times agents successfully established an outbound call while another call is on hold in the current aggregation interval |
+| `consultationsEstablished` | v1+ | Number of times a consultation call an agent placed while handling or wrapping up a customer interaction was answered by another agent, in the current aggregation interval. From CCA 2.16 a consultation counts only if the agent placed it while handling or wrapping up a customer interaction: not while their only other interaction was an internal call, an internal chat or a verification call, nor while the customer interaction was being offered to them, monitored or parked; and it is not counted if the customer interaction had already finished when the callee answered. Consultations with more than two agents taking part, which were not counted before, now count. Answered consultations to an external phone number are not counted. |
 | `directInbound` | v1+ | Total number of direct inbound calls to agents excluding agent-to-agent calls in the current aggregation interval |
 | `directInboundTime` | v1+ | Total cumulative duration agents spent on direct inbound calls, excluding agent-to-agent calls in the current aggregation interval |
 | `directOutbound` | v1+ | Number of calls made by agents excluding outbound queue calls and agent-to-agent calls in the current aggregation interval |
@@ -1336,7 +1357,7 @@ This report provides comprehensive statistics on agent call activity including d
 | `internalCallsReceived` | v1+ | Number of agent-to-agent calls received in the current aggregation interval |
 | `internalCallsTime` | v1+ | Total cumulative duration agents spent on agent-to-agent calls, both initiated and received in the current aggregation interval |
 | `longestHoldTime` | v1+ | Maximum single continuous hold duration when agent placed customer on hold in the current aggregation interval |
-| `transfersInitiated` | v1+ | Warm and blind transfers initiated by agents. All outgoing transfers in the current aggregation interval |
+| `transfersInitiated` | v1+ | Warm and blind transfers initiated by agents in the current aggregation interval. From CCA 2.16 these include blind transfers to an 8x8 Telephony extension or number, an external number or a contact center channel. Earlier periods are unchanged. From CCA 2.16, a supervisor's transfer of a parked interaction to a queue is not counted for the agent who had it parked. |
 | `transfersReceived` | v1+ | Warm and blind transfers routed to agents for handling. All incoming transfers in the current aggregation interval |
 | `warmTransfersCompleted` | v1+ | Total number of warm transfers initiated by agents in the current aggregation interval. Transfer where agent spoke to recipient first |
 | `warmTransfersReceived` | v1+ | Total number of warm transfers received by agents in the current aggregation interval |
@@ -1395,8 +1416,8 @@ This report provides a comprehensive overview of agent performance including int
 | `avgSpeedToAnswer` | v1+ | Average duration from interaction presentation to acceptance or rejection. Measures how long an interaction is offered to an agent before they either accept it or decline it in the current aggregation interval |
 | `avgWrapUpTime` | v1+ | Average post-processing time per interaction entered. Time spent by agents completing administrative tasks after finishing handling an interaction in the current aggregation interval |
 | `blindTransferToAgent` | v1+ | Total blind transfers initiated and received by agents outside of a queue in the current aggregation interval |
-| `blindTransferToQueue` | v1+ | Total blind transfers to queues initiated by agents in the current aggregation interval |
-| `blindTransfersInitiated` | v1+ | Number of blind transfers performed by agents in the current aggregation interval. Transfer where agent does not speak to recipient first |
+| `blindTransferToQueue` | v1+ | Total blind transfers to queues initiated by agents in the current aggregation interval. From CCA 2.16, a supervisor's transfer of a parked interaction to a queue is not counted for the agent who had it parked. |
+| `blindTransfersInitiated` | v1+ | Number of blind transfers performed by agents in the current aggregation interval. Transfer where agent does not speak to recipient first: to another agent or a queue and, from CCA 2.16, to an 8x8 Telephony extension or number, an external number or a contact center channel. Earlier periods are unchanged. From CCA 2.16, a supervisor's transfer of a parked interaction to a queue is not counted for the agent who had it parked. |
 | `blindTransfersReceived` | v1+ | Number of blind transfers received by agents in the current aggregation interval |
 | `busyTime` | v1+ | Total combined time in Offering, Handling, and Wrap Up states. Includes the full duration from when an interaction is offered, through handling, until all work is complete in the current aggregation interval |
 | `focusTime` | v8+ | Total cumulative time agents spent with digital interactions (chat, email) in focus in the current aggregation interval. We consider that a digital interaction is in focus when an agent actively views and works on the interaction window, as opposed to switching to other tasks such as consulting knowledge bases or documentation |
@@ -1412,8 +1433,8 @@ This report provides a comprehensive overview of agent performance including int
 | `rejectTimeout` | v1+ | Count of interactions automatically rejected when agent did not respond within configured timeout period in the current aggregation interval |
 | `rejected` | v1+ | Count of interactions manually declined by agent when interaction was offered. Agent explicitly rejected the offer in the current aggregation interval |
 | `rejectedPercentage` | v1+ | Percentage of interactions rejected by agents over the total interactions presented in the current aggregation interval |
-| `transfersInitiated` | v1+ | Warm and blind transfers initiated by agents. All outgoing transfers in the current aggregation interval |
-| `transfersInitiatedPercentage` | v2+ | Percentage of interactions transferred by agents, calculated relative to total interactions accepted in the current aggregation interval |
+| `transfersInitiated` | v1+ | Warm and blind transfers initiated by agents in the current aggregation interval. From CCA 2.16 these include blind transfers to an 8x8 Telephony extension or number, an external number or a contact center channel. Earlier periods are unchanged. From CCA 2.16, a supervisor's transfer of a parked interaction to a queue is not counted for the agent who had it parked. |
+| `transfersInitiatedPercentage` | v2+ | Percentage of interactions transferred by agents, calculated relative to total interactions accepted in the current aggregation interval. The transfers counted are those of `transfersInitiated`, so from CCA 2.16 they include blind transfers to an 8x8 Telephony extension or number, an external number or a contact center channel. Earlier periods are unchanged. From CCA 2.16, a supervisor's transfer of a parked interaction to a queue is not counted for the agent who had it parked. |
 | `transfersReceived` | v1+ | Warm and blind transfers routed to agents for handling. All incoming transfers in the current aggregation interval |
 | `warmTransfersCompleted` | v1+ | Total number of warm transfers initiated by agents in the current aggregation interval. Transfer where agent spoke to recipient first |
 | `warmTransfersReceived` | v1+ | Total number of warm transfers received by agents in the current aggregation interval |

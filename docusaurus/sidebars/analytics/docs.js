@@ -3,7 +3,7 @@ const sidebarConfig = [
     type: 'category',
     label: 'Analytics & Content',
     collapsed: true,
-    items: ['analytics/docs/introduction'],
+    items: ['analytics/docs/introduction', 'analytics/docs/api-error-responses'],
   },
   {
     type: 'category',

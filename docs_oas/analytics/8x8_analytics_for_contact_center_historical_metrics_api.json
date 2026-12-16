@@ -240,7 +240,7 @@
         "security": [{ "bearerAuth": [] }],
         "tags": ["Report Access"],
         "summary": "Report Download",
-        "description": "This method returns report data as a downloadable file. Data can only be downloaded if the report has a DONE status. The first entry in the returned file specifies the names of the columns.\n\nFor `script-paths` reports, the response is CSV only (XLSX is not supported). Columns: `Path ID`, `Parent Path ID`, `Script ID`, `Script Name`, `Node Type`, `Node Label`, `Depth`, `Count`, `Terminal`.",
+        "description": "This method returns report data as a downloadable file. Data can only be downloaded if the report has a DONE status. The first entry in the returned file specifies the names of the columns.\n\nFrom v7, a CSV download of a detailed-reports-interaction-details report created with `includeParticipants` set to true contains a row per participant directly below the interaction it belongs to, and carries a leading `Row Type` column valued `Interaction` or `Participant`. XLSX downloads are unaffected.\n\nFor `script-paths` reports, the response is CSV only (XLSX is not supported). Columns: `Path ID`, `Parent Path ID`, `Script ID`, `Script Name`, `Node Type`, `Node Label`, `Depth`, `Count`, `Terminal`.",
         "operationId": "cc-historical-report-download-by-id",
         "parameters": [
           {
@@ -715,7 +715,11 @@
             "type": "array",
             "items": { "$ref": "#/components/schemas/SearchQuery" }
           },
-          "includeParticipants": { "type": "boolean", "example": true },
+          "includeParticipants": {
+            "type": "boolean",
+            "description": "Only valid for detailed-reports-interaction-details. Returns the `participants` field on each interaction in the data response, and from v7 also adds participant rows to the CSV download.",
+            "example": true
+          },
           "reportSettings": { "$ref": "#/components/schemas/ReportSettings" }
         },
         "title": "DetailedReportDefinitionRequest"
@@ -879,7 +883,11 @@
         "properties": {
           "key": { "type": "string", "example": "startTime" },
           "label": { "type": "string", "example": "Start Time" },
-          "value": { "type": "string", "example": "2019-05-01T00:00+01:00" }
+          "value": {
+            "type": "string",
+            "description": "The value of the dimension or metric, always as a string. In summary reports, the interval boundaries `startTime`, `endTime` and `date` have the format `YYYY-MM-DDTHH:MM±HH:MM`, without seconds (for example `2019-05-01T00:00+01:00`, or `2019-05-01T00:00Z` when the offset is zero), and `loginTime` and `logoutTime` have the format `YYYY-MM-DDTHH:MM:SS.sss±HH:MM` in the report's timezone (UTC, `YYYY-MM-DDTHH:MM:SS.sssZ`, in API versions 1 to 3). In detailed reports, every date and time value has the format `YYYY-MM-DDTHH:MM:SS.sss±HH:MM`. See [Date and time format](/analytics/docs/cc-historical-analytics-summary-report#date-and-time-format).",
+            "example": "2019-05-01T00:00+01:00"
+          }
         },
         "title": "RowItem"
       },
@@ -914,11 +922,25 @@
       "DetailedRowItem": {
         "type": "object",
         "properties": {
-          "key": { "type": "string", "example": "startTime" },
-          "label": { "type": "string", "example": "Start Time" },
+          "key": { "type": "string", "example": "finishedTime" },
+          "label": { "type": "string", "example": "Finished Time" },
           "value": {
-            "type": "object",
-            "example": { "value": "2019-05-01T00:00+01:00", "ongoing": false }
+            "anyOf": [
+              { "type": "string" },
+              { "type": "array", "items": { "type": "object" } },
+              {
+                "type": "object",
+                "properties": {
+                  "value": { "type": "string" },
+                  "ongoing": { "type": "boolean" }
+                }
+              }
+            ],
+            "description": "The value of the dimension or metric: a string, an array, or an object with `value` and `ongoing` fields for metrics that can still change while the interaction is ongoing. Every date and time value, including the inner `value` of such an object and the date and time fields inside `participants`, has the format `YYYY-MM-DDTHH:MM:SS.sss±HH:MM` in the report's timezone (`Z` when the offset is zero), precise to the millisecond. The `timestamp` of each `participantComments` entry is always in UTC (`YYYY-MM-DDTHH:MM:SS.sssZ`). See [Date and time format](/analytics/docs/cc-historical-analytics-detailed-report#date-and-time-format).",
+            "example": {
+              "value": "2019-05-01T00:00:00.000+01:00",
+              "ongoing": false
+            }
           }
         },
         "title": "DetailedRowItem"
