@@ -1800,7 +1800,17 @@
           "name": { "type": "string", "example": "John Smith Agent" },
           "metrics": {
             "type": "object",
-            "additionalProperties": { "type": "string" }
+            "description": "The agent's metrics, keyed by metric name. The date and time metrics `lastLogin.rt`, `lastLogout.rt`, `lastStatusChange.rt` and `lastStatusCodeChange.rt` are strings in UTC with the format `YYYY-MM-DDTHH:MM:SS.sssZ` (for example `2022-12-16T16:28:08.000Z`). The `timezone` parameter does not change them. See [Date and time format](/analytics/docs/cc-realtime-statistics#date-and-time-format).",
+            "additionalProperties": {
+              "anyOf": [
+                { "type": "number" },
+                { "type": "string" },
+                {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/NamedEntityWithCount" }
+                }
+              ]
+            }
           }
         },
         "title": "AgentsInQueueResponse"
@@ -1938,7 +1948,27 @@
         "title": "MetricItem",
         "properties": {
           "key": { "type": "string", "example": "abandoned.int-15m" },
-          "value": { "type": "number", "example": 5 }
+          "value": {
+            "anyOf": [
+              { "type": "number" },
+              { "type": "string" },
+              {
+                "type": "array",
+                "items": { "$ref": "#/components/schemas/NamedEntityWithCount" }
+              }
+            ],
+            "description": "The value of the metric. The date and time metrics, `lastLogin.rt` and `lastLogout.rt` in every API version and `lastStatusChange.rt` and `lastStatusCodeChange.rt` from version 5, are strings in UTC with the format `YYYY-MM-DDTHH:MM:SS.sssZ` (for example `2022-12-16T16:28:08.000Z`). The `timezone` parameter does not change them. See [Date and time format](/analytics/docs/cc-realtime-statistics#date-and-time-format).",
+            "example": 5
+          }
+        }
+      },
+      "NamedEntityWithCount": {
+        "type": "object",
+        "title": "NamedEntityWithCount",
+        "properties": {
+          "id": { "type": "string", "example": "t5mp0xxKQkKTqhI" },
+          "name": { "type": "string", "example": "Chat Channel 1" },
+          "count": { "type": "integer", "example": 2 }
         }
       }
     },

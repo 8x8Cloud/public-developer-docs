@@ -12,8 +12,8 @@
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,400i,700">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&display=swap"><link rel="stylesheet" href="/assets/css/styles.82438435.css">
-<script src="/assets/js/runtime~main.b2a18ec8.js" defer="defer"></script>
-<script src="/assets/js/main.ea801dcc.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.6478d341.js" defer="defer"></script>
+<script src="/assets/js/main.daffa4b7.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -26,7 +26,7 @@
 <p>The <a href="/analytics/reference/cc-historical-report-create">API specification</a> is also available.</p>
 </blockquote>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="creating-reports">Creating reports<a href="#creating-reports" class="hash-link" aria-label="Direct link to Creating reports" title="Direct link to Creating reports" translate="no">​</a></h2>
-<p>Post-call survey data is available via the CC API (v7 only) in either summary or detailed form:</p>
+<p>Post-call survey data is available via the CC API (v7 and later) in either summary or detailed form:</p>
 
 
 
@@ -145,7 +145,7 @@
 <table><thead><tr><th>Field Name</th><th>Definition</th></tr></thead><tbody><tr><td>achievableScore</td><td>The maximum score for a question. Or, in the case of a summary context, the sum of all maximum scores in the aggregation.</td></tr><tr><td>actualScore</td><td>The score provided by the customer in response to the question. Or, in the case of a summary context, the sum of all provided scores in the aggregation</td></tr><tr><td>score</td><td>the ratio of <code>actualScore / achievableScore</code></td></tr></tbody></table>
 <p>This report also has a notion of <code>valid</code> and <code>invalid</code> inputs, and aggregates the keypad user input received in the survey in these separate categories.</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="detail-metrics">Detail metrics<a href="#detail-metrics" class="hash-link" aria-label="Direct link to Detail metrics" title="Direct link to Detail metrics" translate="no">​</a></h3>
-<p>Detailed data for surveys and questions is available via our detailed reports API. Below, the fields the response may contained are described in more detail:</p>
+<p>Detailed data for surveys and questions is available via our detailed reports API, in the <code>detailed-reports-survey</code> report. Each survey response is returned as a list of items, each with a <code>key</code>, a <code>label</code> and a <code>value</code>. The keys of a survey response are:</p>
 
 
 
@@ -255,6 +255,8 @@
 
 
 
+<table><thead><tr><th><strong>Key</strong></th><th><strong>Description</strong></th></tr></thead><tbody><tr><td><code>achievableScore</code></td><td>The maximum score for all validly answered numerical questions on the survey</td></tr><tr><td><code>actualScore</code></td><td>The score provided by the customer in response to all numerical questions on the survey</td></tr><tr><td><code>agentGroupIds</code></td><td>The list of all agent group ids that any agents involved with the survey are in</td></tr><tr><td><code>agentGroupNames</code></td><td>The name of all agent groups from the <code>agentGroupIds</code> field</td></tr><tr><td><code>agentIds</code></td><td>Ids of agents that participated in the associated call</td></tr><tr><td><code>agentNames</code></td><td>Names of agents from the <code>agentIds</code> field</td></tr><tr><td><code>answeredQuestions</code></td><td>Number of questions answered: scale and yes/no questions with a valid answer, plus voice comment questions with a recording. <code>0</code> when no question was answered; null for surveys recorded before CCA 2.14</td></tr><tr><td><code>callerName</code></td><td>Caller ID name for non-agent member of the associated call</td></tr><tr><td><code>callerNumber</code></td><td>Caller ID number for non-agent member of the associated call</td></tr><tr><td><code>channelId</code></td><td>The channel associated with the call the survey was on</td></tr><tr><td><code>endTime</code></td><td>Timestamp for the end of the survey</td></tr><tr><td><code>interactionIds</code></td><td>Interactions associated with this survey</td></tr><tr><td><code>queueIds</code></td><td>Queue ids that the associated call interacted with</td></tr><tr><td><code>queueNames</code></td><td>Names of the queues from the <code>queueIds</code> field</td></tr><tr><td><code>results</code></td><td>The answers to the survey&#x27;s questions, as a list of objects with the keys in the next table</td></tr><tr><td><code>startTime</code></td><td>Timestamp for the start of the survey</td></tr><tr><td><code>surveyDuration</code></td><td>Duration of the survey, in milliseconds</td></tr><tr><td><code>surveyId</code></td><td>ID of the survey</td></tr><tr><td><code>surveyIsDeleted</code></td><td>Whether the survey is currently deleted, as the text &quot;true&quot; or &quot;false&quot;</td></tr><tr><td><code>surveyName</code></td><td>Name of the survey</td></tr><tr><td><code>surveyNormalizedScore</code></td><td>The mean of the survey&#x27;s <code>results[].normalizedScore</code> values, on a 0–100 scale with no decimals; null when no question has a normalized score, which includes every survey recorded before CCA 2.14</td></tr><tr><td><code>surveyScorePercentage</code></td><td><code>actualScore / achievableScore</code> as a percentage, with no decimals; null when <code>achievableScore</code> is 0</td></tr><tr><td><code>surveyType</code></td><td>One of &quot;StayOnCall&quot;, &quot;Callback&quot;</td></tr><tr><td><code>transactionIds</code></td><td>List of transaction ids associated with the survey. For more information about transaction IDs, <a href="https://support.8x8.com/contact-center/8x8-contact-center/agents/how-to-get-transaction-ids-in-8x8-contact-center" target="_blank" rel="noopener noreferrer">please review the documentation.</a></td></tr><tr><td><code>voiceMessagesCollected</code></td><td>Number of voice comment questions with a recording. <code>0</code> when there is none; null for surveys recorded before CCA 2.14</td></tr></tbody></table>
+<p>Each object in <code>results</code> has these keys:</p>
 
 
 
@@ -271,7 +273,62 @@
 
 
 
-<table><thead><tr><th><strong>Field name</strong></th><th><strong>Description</strong></th></tr></thead><tbody><tr><td>AgentIds</td><td>Ids of agents that participated in the associated call</td></tr><tr><td>AgentNames</td><td>Names of agents from <code>agentIds</code> field</td></tr><tr><td>AnswerDigit</td><td>In the case of a keypad input question with a response, the digit pressed; otherwise, null</td></tr><tr><td>AnswerType</td><td>one of &quot;Recorded&quot;, &quot;Skipped&quot;, &quot;Valid&quot;, &quot;Invalid&quot;</td></tr><tr><td>CallerName</td><td>Caller ID name for non-agent member of the associated call</td></tr><tr><td>CallerNumber</td><td>Caller ID number for non-agent member of the associated call</td></tr><tr><td>EndTime</td><td>Timestamp for the end of the survey</td></tr><tr><td>InteractionIds</td><td>Interactions associated with this survey or question</td></tr><tr><td>QuestionId</td><td>Unique identifier for a particular question</td></tr><tr><td>QuestionTitle</td><td>Title of a particular question</td></tr><tr><td>QuestionType</td><td>One of &quot;scale&quot;, &quot;yesNo&quot;, &quot;voiceComment&quot;</td></tr><tr><td>QueueIds</td><td>Queue ids that the associated call interacted with</td></tr><tr><td>QueueNames</td><td>Names of the queues from the <code>queueIds</code> field</td></tr><tr><td>ScaleMax</td><td>Maximum valid score for a question</td></tr><tr><td>ScaleMin</td><td>Minimum valid score for a question</td></tr><tr><td>StartTime</td><td>Timestamp for the start of the survey</td></tr><tr><td>SurveyDuration</td><td>Duration of the survey</td></tr><tr><td>SurveyId</td><td>ID of the survey</td></tr><tr><td>SurveyName</td><td>Name of the survey</td></tr><tr><td>SurveyScorePercentage</td><td>ratio of the user&#x27;s inputted score over the total achievable score for numeric questions</td></tr><tr><td>SurveyType</td><td>One of &quot;stayOnCall&quot;, &quot;callback&quot;</td></tr><tr><td>TransactionIds</td><td>List of transaction ids associated with a particular survey or question. For more information about transaction IDs, <a href="https://support.8x8.com/contact-center/8x8-contact-center/agents/how-to-get-transaction-ids-in-8x8-contact-center" target="_blank" rel="noopener noreferrer">please review the documentation.</a></td></tr><tr><td>actualScore</td><td>The score provided by the customer in response to all numerical questions on the survey</td></tr><tr><td>achievableScore</td><td>The maximum score for all validly answered numerical questions on the survey</td></tr><tr><td>agentGroupIds</td><td>The list of all agent group ids that any agents involved with the survey are in</td></tr><tr><td>agentGroupNames</td><td>The name of all agent groups from the agentGroupIds field</td></tr><tr><td>channelId</td><td>The channel associated with the call the survey was on</td></tr><tr><td>surveyIsDeleted</td><td>Boolean value for if the survey is currently deleted or not</td></tr><tr><td>voiceRecordingUuid</td><td>The uuid value associated with a question (if the question is a voice comment)</td></tr></tbody></table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th><strong>Key</strong></th><th><strong>Description</strong></th></tr></thead><tbody><tr><td><code>answerDigit</code></td><td>In the case of a keypad input question with a response, the digit pressed; otherwise, null</td></tr><tr><td><code>answerType</code></td><td>One of &quot;Recorded&quot;, &quot;Skipped&quot;, &quot;Valid&quot;, &quot;Invalid&quot;</td></tr><tr><td><code>normalizedScore</code></td><td>Score of a scale or yes/no question with a valid answer, on a 0–100 scale with no decimals: the digit&#x27;s position between <code>scaleMin</code> and <code>scaleMax</code>, or 0 and 100 for no and yes; null for skipped, invalid and voice comment answers, for a scale whose <code>scaleMin</code> equals <code>scaleMax</code>, and for surveys recorded before CCA 2.14</td></tr><tr><td><code>questionId</code></td><td>Identifier of the question, unique within its survey</td></tr><tr><td><code>questionTitle</code></td><td>Title of the question</td></tr><tr><td><code>questionType</code></td><td>One of &quot;Scale&quot;, &quot;YesNo&quot;, &quot;VoiceComment&quot;</td></tr><tr><td><code>scaleMax</code></td><td>Maximum valid score for the question</td></tr><tr><td><code>scaleMin</code></td><td>Minimum valid score for the question</td></tr><tr><td><code>voiceRecordingUuid</code></td><td>The uuid of the recording, if the question is a voice comment</td></tr></tbody></table>
+<p><code>surveyNormalizedScore</code> and <code>surveyScorePercentage</code> can differ for the same survey. <code>surveyNormalizedScore</code> gives every scored question the same weight. <code>surveyScorePercentage</code> adds up points, so a question with a wider scale weighs more.</p>
+<p>For example, a survey has a scale question from 1 to 5, answered 1, and a yes/no question, answered yes:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th></th><th>Scale question (1 to 5), answered 1</th><th>Yes/no question, answered yes</th><th>Survey</th></tr></thead><tbody><tr><td>Normalized score</td><td><code>normalizedScore</code> 0</td><td><code>normalizedScore</code> 100</td><td><code>surveyNormalizedScore</code> 50, the average of 0 and 100</td></tr><tr><td>Points</td><td>1 of 5</td><td>1 of 1</td><td><code>surveyScorePercentage</code> 33, from 2 of 6 points</td></tr></tbody></table>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="grouping-and-filtering">Grouping and filtering<a href="#grouping-and-filtering" class="hash-link" aria-label="Direct link to Grouping and filtering" title="Direct link to Grouping and filtering" translate="no">​</a></h3>
 <p>Survey-summary PCS reports are automatically grouped by survey, and question-summary reports are similarly grouped by survey and additionally by question. These grouped results can be filtered by providing survey ids, queue ids, or agent ids as specified by the documentation (link) in an additional <code>filters</code> array placed inside the <code>groupBy</code> object.</p></div></div></div><div class="row"><div class="col col--12"></div></div></article><div class="row"><div class="col col--12"><nav class="docusaurus-mt-lg pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/analytics/docs/cc-historical-analytics-detailed-report"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">CC Historical Analytics Detailed Report</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/analytics/docs/cloud-storage-service"><div class="pagination-nav__sublabel">Next</div><div class="pagination-nav__label">Cloud Storage Service Overview</div></a></nav></div></div></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#creating-reports" class="table-of-contents__link toc-highlight">Creating reports</a></li><li><a href="#fields-and-terms" class="table-of-contents__link toc-highlight">Fields and terms</a><ul><li><a href="#survey-lifecycle-metrics" class="table-of-contents__link toc-highlight">Survey lifecycle metrics</a></li><li><a href="#question-metrics" class="table-of-contents__link toc-highlight">Question metrics</a></li><li><a href="#score-metrics" class="table-of-contents__link toc-highlight">Score metrics</a></li><li><a href="#detail-metrics" class="table-of-contents__link toc-highlight">Detail metrics</a></li><li><a href="#grouping-and-filtering" class="table-of-contents__link toc-highlight">Grouping and filtering</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer"><div class="container container-fluid"><div class="footer__links text--center"><div class="footer__links"><a href="https://www.8x8.com/terms-and-conditions/api-license-agreement" target="_blank" rel="noopener noreferrer" class="footer__link-item">8x8 API License Agreement<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><span class="footer__link-separator">·</span><a href="https://www.8x8.com/terms-and-conditions/software-development-kit-license-agreement" target="_blank" rel="noopener noreferrer" class="footer__link-item">8x8 SDK License Agreement<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></div></div><div class="footer__bottom text--center"><div class="footer__copyright">© 2026 by 8x8. All rights reserved.</div></div></div></footer></div>
 </body>
