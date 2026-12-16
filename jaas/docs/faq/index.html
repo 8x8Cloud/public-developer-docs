@@ -12,7 +12,7 @@
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,400i,700">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&display=swap"><link rel="stylesheet" href="/assets/css/styles.82438435.css">
-<script src="/assets/js/runtime~main.55e6fa20.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.b2a18ec8.js" defer="defer"></script>
 <script src="/assets/js/main.ea801dcc.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -197,11 +197,6 @@ When you cancel your JaaS account, the cancellation will be processed at the end
 <p>The transcriber maintains a long-running connection with backends, setting the transcription language when the connection is first established. If an admin changes the language after the connection is active, the transcriber will continue using the original language until it reconnects. A reconnect only occurs after a period of inactivity (e.g., no audio sent for about 10 seconds).</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="is-it-possible-to-turn-on-and-save-transcriptions-for-every-call-programatically-without-the-user-selecting-them">Is it possible to turn on and save transcriptions for every call programatically without the user selecting them?<a href="#is-it-possible-to-turn-on-and-save-transcriptions-for-every-call-programatically-without-the-user-selecting-them" class="hash-link" aria-label="Direct link to Is it possible to turn on and save transcriptions for every call programatically without the user selecting them?" title="Direct link to Is it possible to turn on and save transcriptions for every call programatically without the user selecting them?" translate="no">​</a></h3>
 <p>Transcriptions can be programatically enabled by using this api command: <a href="https://jitsi.github.io/handbook/docs/dev-guide/dev-guide-iframe-commands#setsubtitles" target="_blank" rel="noopener noreferrer">https://jitsi.github.io/handbook/docs/dev-guide/dev-guide-iframe-commands#setsubtitles</a>. Once you turn on the transcription through toggleSubtitles, you will start receiving frontend and backend events with transcription chunks.</p>
-<blockquote>
-<blockquote>
-<p>Note: When only one participant uses the toggleSubtitle command and that participant leaves the meeting, the new chunks are not sent. To continuously get the transcription, use the toggleSubtitle command from each participant.</p>
-</blockquote>
-</blockquote>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="does-jaas-support-a-waiting-lobby-lobby--knocking--participant-access-control">Does JaaS support a Waiting Lobby? [lobby / knocking / participant access control]<a href="#does-jaas-support-a-waiting-lobby-lobby--knocking--participant-access-control" class="hash-link" aria-label="Direct link to Does JaaS support a Waiting Lobby? [lobby / knocking / participant access control]" title="Direct link to Does JaaS support a Waiting Lobby? [lobby / knocking / participant access control]" translate="no">​</a></h3>
 <p>Yes!</p>
 <p>JaaS supports both a Prejoin page as well as a lobby.</p>

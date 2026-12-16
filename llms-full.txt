@@ -104429,17 +104429,6 @@ The transcriber maintains a long-running connection with backends, setting the t
 
 Transcriptions can be programatically enabled by using this api command: [https://jitsi.github.io/handbook/docs/dev-guide/dev-guide-iframe-commands#setsubtitles](https://jitsi.github.io/handbook/docs/dev-guide/dev-guide-iframe-commands#setsubtitles). Once you turn on the transcription through toggleSubtitles, you will start receiving frontend and backend events with transcription chunks.
 
->
->
-> >
-> > Note: When only one participant uses the toggleSubtitle command and that participant leaves the meeting, the new chunks are not sent. To continuously get the transcription, use the toggleSubtitle command from each participant.
-> >
-> >
-> >
->
->
->
-
 ### Does JaaS support a Waiting Lobby? [lobby / knocking / participant access control]
 
 Yes!
