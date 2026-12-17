@@ -200,6 +200,12 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
+          id: "connect/reference/delete-chatapps-pii",
+          label: "Remove Personally Identifiable Information (PII)",
+          className: "api-method delete",
+        },
+        {
+          type: "doc",
           id: "connect/reference/get-message-usage",
           label: "Get message usage",
           className: "api-method get",
@@ -230,8 +236,8 @@ const sidebar: SidebarsConfig = {
         },
         {
           type: "doc",
-          id: "connect/reference/delete-pii",
-          label: "Remove Personally Identifiable Information (PII)",
+          id: "connect/reference/delete-sms-pii",
+          label: "Remove SMS Personally Identifiable Information (PII)",
           className: "api-method delete",
         },
         {

@@ -170,7 +170,7 @@ Meta automatically reviews approved templates and may re-categorize them.
 
   - **By IP Address:** Do not allow the same IP address to make more than 5-10 requests per minute.
 
-- **PII Removal:** 8x8 provides a [PII Removal API](/connect/reference/delete-pii) that allows you to programmatically delete Personally Identifiable Information (message content, phone numbers) from 8x8's logs after a specified period to comply with your data retention policies.
+- **PII Removal:** 8x8 provides a [PII Removal API](/connect/reference/delete-chatapps-pii) that allows you to programmatically delete Personally Identifiable Information (message content, phone numbers) from 8x8's logs after a specified period to comply with your data retention policies.
 
 ## Legal & Regulatory Considerations
 

@@ -62,7 +62,7 @@ const sidebarConfig = [
           },
           {
             type: 'doc',
-            id: 'connect/reference/delete-pii',
+            id: 'connect/reference/delete-sms-pii',
           },
           {
             type: 'doc',
@@ -316,6 +316,10 @@ const sidebarConfig = [
           {
             type: 'doc',
             id: 'connect/reference/get-chatapps-message-details',
+          },
+          {
+            type: 'doc',
+            id: 'connect/reference/delete-chatapps-pii',
           },
           {
             type: 'doc',

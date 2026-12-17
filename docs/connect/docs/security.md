@@ -11,7 +11,7 @@ We know that security is important to customers. We take the responsibility to e
 * [Number Lookup API](/connect/reference/getting-started-with-number-lookup-api): Cleans user database and steps up on anti-fraud measures by checking the validity of phone numbers and their current locations.
 * [Mobile Verification API](/connect/reference/page): Generates and authenticates SMS-based or phone call-based mobile verification requests.
 * [Number Masking API](/connect/reference/title-page): Enables users to connect to a phone call while keeping their phone numbers private.
-* [Remove Personally Identifiable Information (PII) API](/connect/reference/delete-pii): Removes PII for particular messages from 8x8 databases.
+* Remove Personally Identifiable Information (PII) API: Removes PII for particular messages from 8x8 databases — available for [SMS](/connect/reference/delete-sms-pii) and [Messaging Apps](/connect/reference/delete-chatapps-pii).
 
 ## **SMS Flooding Attacks**
 

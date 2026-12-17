@@ -633,4 +633,8 @@ module.exports = [
   // the Connect area into its own top-level /converse section.
 
   { from: '/connect/docs/usage-samples-viber', to: '/connect/docs/viber/viber-hub' },
+
+  // PII removal slug renamed to be product-qualified (MSG-4817). delete-pii-1 was
+  // never published, so only the SMS slug needs a redirect.
+  { from: '/connect/reference/delete-pii', to: '/connect/reference/delete-sms-pii' },
 ];

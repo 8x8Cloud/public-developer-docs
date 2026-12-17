@@ -1141,9 +1141,9 @@
     "/api/v1/subaccounts/{subAccountId}/messages/{umid}/pii": {
       "delete": {
         "tags": ["Reporting API"],
-        "summary": "Remove Personally Identifiable Information (PII)",
-        "description": "Remove Personally Identifiable Information (PII) for particular message from 8x8 SMS database.",
-        "operationId": "delete-pii",
+        "summary": "Remove SMS Personally Identifiable Information (PII)",
+        "description": "Remove Personally Identifiable Information (PII) for a particular message from the 8x8 message logs.\n\nThis endpoint covers both SMS and Messaging Apps (Chat Apps); the host you call determines the channel. For Chat Apps messages, see [Remove Personally Identifiable Information (PII)](/connect/reference/delete-chatapps-pii).\n\n> **Warning**: A *umid* exists only in its own channel's log. Calling this host with a Messaging Apps *umid* returns `404 Message not found.` and the PII is **not** removed — do not treat that 404 as confirmation the data is gone.\n\n> **Note**: PII removal must be enabled on your account, otherwise the request returns `403`. Contact [8x8 support](mailto:cpaas-support@8x8.com) to enable it.",
+        "operationId": "delete-sms-pii",
         "parameters": [
           {
             "$ref": "#/paths/~1api~1v1~1subaccounts~1%7BsubAccountId%7D~1messages/post/parameters/0"
@@ -1154,11 +1154,27 @@
         ],
         "responses": {
           "202": {
-            "description": "Request to remove PII from message accepted and will be executed shortly.",
+            "description": "Request to remove PII from message accepted and will be executed shortly. Also returned if the message was already redacted, so repeat requests are safe.",
             "content": {}
           },
+          "403": {
+            "description": "Redact API is not enabled for this account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/paths/~1api~1v1~1subaccounts~1%7BsubAccountId%7D~1messages~1%7Bumid%7D~1pii/delete/responses/404/content/*~1*/schema"
+                },
+                "example": {
+                  "code": 1201,
+                  "message": "Redact API disabled for account 12345",
+                  "errorId": "57c9a4b2-ece5-ea11-826a-00155d264ac1",
+                  "timestamp": "2020-08-24T09:32:17.05Z"
+                }
+              }
+            }
+          },
           "404": {
-            "description": "",
+            "description": "Message not found. The *umid* does not exist in this channel's message log. If the Redact API is not enabled for your account, the request returns `403` instead.",
             "content": {
               "*/*": {
                 "schema": {

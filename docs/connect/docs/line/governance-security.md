@@ -147,7 +147,7 @@ These are 8x8's controls, and they apply to the LINE channel the same way they a
 - **Separate credentials per product.** The LINE Official Account channel and LINE Official Notification are separate sub-accounts with separate keys, which also means a compromised key has a smaller blast radius. See [Sub-accounts and Authentication](./loa-messaging.md#sub-accounts-and-authentication).
 - **Traffic protection.** See [Recommendations for securing your traffic](/connect/docs/recommendations-for-securing-your-traffic) for the account-level controls available to you.
 - **Portal access control.** See [Security (SSO)](/connect/docs/connect-security) for SAML-based single sign-on configuration on the 8x8 Connect portal.
-- **PII removal.** 8x8 provides a [PII Removal API](/connect/reference/delete-pii) for programmatically deleting personally identifiable information from 8x8's logs in line with your own retention policy.
+- **PII removal.** 8x8 provides a [PII Removal API](/connect/reference/delete-chatapps-pii) for programmatically deleting personally identifiable information from 8x8's logs in line with your own retention policy.
 - **Data residency.** Choose the platform deployment region appropriate to your data residency obligations. See [Platform Deployment Regions](/connect/docs/platform-deployment-regions) and [Base URLs](./getting-started.md#base-urls).
 
 ## References and Resources
@@ -169,4 +169,4 @@ These are 8x8's controls, and they apply to the LINE channel the same way they a
 - [LINE Official Account Webhooks](./loa-webhook.md) - The inbound webhook contract and synchronous error handling
 - [LON Delivery Receipts](./lon-webhook.md) - What the one-way product reports back, and the only LINE delivery receipt on the platform
 - [Recommendations for securing your traffic](/connect/docs/recommendations-for-securing-your-traffic) - 8x8 account-level traffic protection
-- [PII Removal API](/connect/reference/delete-pii) - Programmatic deletion of personally identifiable information
+- [PII Removal API](/connect/reference/delete-chatapps-pii) - Programmatic deletion of personally identifiable information
