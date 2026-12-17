@@ -6571,6 +6571,83 @@
         }
       ]
     },
+    "/api/v1/subaccounts/{subAccountId}/messages/{umid}/pii": {
+      "delete": {
+        "tags": [
+          "Reporting API"
+        ],
+        "summary": "Remove Personally Identifiable Information (PII)",
+        "description": "Remove Personally Identifiable Information (PII) for a particular Messaging Apps (Chat Apps) message from the 8x8 message logs.\n\nThis endpoint covers both Messaging Apps (Chat Apps) and SMS; the host you call determines the channel. For SMS messages, see [Remove SMS Personally Identifiable Information (PII)](/connect/reference/delete-sms-pii).\n\n> **Warning**: A *umid* exists only in its own channel's log. Calling this host with an SMS *umid* returns `404 Message not found.` and the PII is **not** removed \u2014 do not treat that 404 as confirmation the data is gone.\n\n> **Note**: PII removal must be enabled on your account, otherwise the request returns `403`. Contact [8x8 support](mailto:cpaas-support@8x8.com) to enable it.",
+        "operationId": "delete-chatapps-pii",
+        "parameters": [
+          {
+            "$ref": "#/paths/~1api~1v1~1subaccounts~1%7BsubAccountId%7D~1lon/parameters/0"
+          },
+          {
+            "$ref": "#/paths/~1api~1v1~1subaccounts~1%7BsubAccountId%7D~1messages~1%7Bumid%7D/parameters/1"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Request to remove PII from message accepted and will be executed shortly. Also returned if the message was already redacted, so repeat requests are safe.",
+            "content": {}
+          },
+          "403": {
+            "description": "Redact API is not enabled for this account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/paths/~1api~1v1~1subaccounts~1%7BsubAccountId%7D~1messages~1%7Bumid%7D/delete/responses/400/content/application~1json/schema"
+                },
+                "example": {
+                  "code": 1201,
+                  "message": "Redact API disabled for account 12345",
+                  "errorId": "57c9a4b2-ece5-ea11-826a-00155d264ac1",
+                  "timestamp": "2020-08-24T09:32:17.05Z"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Message not found. The *umid* does not exist in this channel's message log. If the Redact API is not enabled for your account, the request returns `403` instead.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/paths/~1api~1v1~1subaccounts~1%7BsubAccountId%7D~1messages~1%7Bumid%7D/delete/responses/400/content/application~1json/schema"
+                },
+                "example": {
+                  "code": 1300,
+                  "message": "Message not found.",
+                  "errorId": "57c9a4b2-ece5-ea11-826a-00155d264ac1",
+                  "timestamp": "2020-08-24T09:32:17.05Z"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limiting quota exceeded error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/paths/~1api~1v1~1subaccounts~1%7BsubAccountId%7D~1messages~1%7Bumid%7D/delete/responses/400/content/application~1json/schema"
+                },
+                "example": {
+                  "code": 429,
+                  "message": "Quota exceeded. Please try again in 1 second(s).",
+                  "errorId": "57c9a4b2-ece5-ea11-826a-00155d264ac1",
+                  "timestamp": "2020-08-24T09:32:17.05Z"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "apiKey": []
+          }
+        ]
+      }
+    },
     "/api/v1/accounts/{accountId}/webhooks": {
       "parameters": [
         {

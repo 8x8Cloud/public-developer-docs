@@ -630,12 +630,13 @@ This file contains links to documentation sections following the llmstxt.org sta
 - [Create a group](https://developer.8x8.com/connect/reference/create-group.api): Create a group
 - [Create WhatsApp Flow](https://developer.8x8.com/connect/reference/create-whatsapp-flow.api): This endpoint is used to create a new WhatsApp Flow.
 - [Delete a specific type of webhook](https://developer.8x8.com/connect/reference/delete-a-specific-type-of-webhook.api): Delete a specific type of webhook
+- [Remove Personally Identifiable Information (PII)](https://developer.8x8.com/connect/reference/delete-chatapps-pii.api): Remove Personally Identifiable Information (PII) for a particular Messaging Apps (Chat Apps) message from the 8x8 message logs.
 - [Remove contacts from a group](https://developer.8x8.com/connect/reference/delete-contacts-from-group.api): Delete contacts from group
 - [Delete workflow definition](https://developer.8x8.com/connect/reference/delete-definitions.api): Use this resource to delete workflow definitions. Specify the version of the definition to delete in the query parameter. If no version is specifie...
 - [Delete group](https://developer.8x8.com/connect/reference/delete-group.api): Delete group
-- [Remove Personally Identifiable Information (PII)](https://developer.8x8.com/connect/reference/delete-pii.api): Remove Personally Identifiable Information (PII) for particular message from 8x8 SMS database.
 - [Delete recording push config](https://developer.8x8.com/connect/reference/delete-recording-push-config.api): Delete recording push config
 - [Delete single contact](https://developer.8x8.com/connect/reference/delete-single-contact.api): Delete single contact by id
+- [Remove SMS Personally Identifiable Information (PII)](https://developer.8x8.com/connect/reference/delete-sms-pii.api): Remove Personally Identifiable Information (PII) for a particular message from the 8x8 message logs.
 - [Delete Viber template](https://developer.8x8.com/connect/reference/delete-viber-template.api): This endpoint deletes a Viber message template, removing it from both the 8x8 platform and Viber.
 - [Delete webhooks](https://developer.8x8.com/connect/reference/delete-webhooks-1.api): Sending a DELETE request on this endpoint allows to **remove a configured webhook for an account or a subaccount** .
 - [Delete webhooks](https://developer.8x8.com/connect/reference/delete-webhooks-2.api): Sending a DELETE request on this endpoint allows to **remove a configured webhook for an account or a subaccount** .

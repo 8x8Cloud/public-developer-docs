@@ -50732,7 +50732,7 @@ These are 8x8's controls, and they apply to the LINE channel the same way they a
 - **Separate credentials per product.** The LINE Official Account channel and LINE Official Notification are separate sub-accounts with separate keys, which also means a compromised key has a smaller blast radius. See [Sub-accounts and Authentication](./loa-messaging.md#sub-accounts-and-authentication).
 - **Traffic protection.** See [Recommendations for securing your traffic](/connect/docs/recommendations-for-securing-your-traffic) for the account-level controls available to you.
 - **Portal access control.** See [Security (SSO)](/connect/docs/connect-security) for SAML-based single sign-on configuration on the 8x8 Connect portal.
-- **PII removal.** 8x8 provides a [PII Removal API](/connect/reference/delete-pii) for programmatically deleting personally identifiable information from 8x8's logs in line with your own retention policy.
+- **PII removal.** 8x8 provides a [PII Removal API](/connect/reference/delete-chatapps-pii) for programmatically deleting personally identifiable information from 8x8's logs in line with your own retention policy.
 - **Data residency.** Choose the platform deployment region appropriate to your data residency obligations. See [Platform Deployment Regions](/connect/docs/platform-deployment-regions) and [Base URLs](./getting-started.md#base-urls).
 
 ## References and Resources
@@ -50754,7 +50754,7 @@ These are 8x8's controls, and they apply to the LINE channel the same way they a
 - [LINE Official Account Webhooks](./loa-webhook.md) - The inbound webhook contract and synchronous error handling
 - [LON Delivery Receipts](./lon-webhook.md) - What the one-way product reports back, and the only LINE delivery receipt on the platform
 - [Recommendations for securing your traffic](/connect/docs/recommendations-for-securing-your-traffic) - 8x8 account-level traffic protection
-- [PII Removal API](/connect/reference/delete-pii) - Programmatic deletion of personally identifiable information
+- [PII Removal API](/connect/reference/delete-chatapps-pii) - Programmatic deletion of personally identifiable information
 
 ---
 
@@ -56439,7 +56439,7 @@ We know that security is important to customers. We take the responsibility to e
 * [Number Lookup API](/connect/reference/getting-started-with-number-lookup-api): Cleans user database and steps up on anti-fraud measures by checking the validity of phone numbers and their current locations.
 * [Mobile Verification API](/connect/reference/page): Generates and authenticates SMS-based or phone call-based mobile verification requests.
 * [Number Masking API](/connect/docs/getting-started-with-number-masking): Enables users to connect to a phone call while keeping their phone numbers private.
-* [Remove Personally Identifiable Information (PII) API](/connect/reference/delete-pii): Removes PII for particular messages from 8x8 databases.
+* Remove Personally Identifiable Information (PII) API: Removes PII for particular messages from 8x8 databases — available for [SMS](/connect/reference/delete-sms-pii) and [Messaging Apps](/connect/reference/delete-chatapps-pii).
 
 ## **Artificial Inflated Traffic (AIT, SMS Pumping, SMS Flooding)**
 
@@ -56540,7 +56540,7 @@ We know that security is important to customers. We take the responsibility to e
 * [Number Lookup API](/connect/reference/getting-started-with-number-lookup-api): Cleans user database and steps up on anti-fraud measures by checking the validity of phone numbers and their current locations.
 * [Mobile Verification API](/connect/reference/page): Generates and authenticates SMS-based or phone call-based mobile verification requests.
 * [Number Masking API](/connect/reference/title-page): Enables users to connect to a phone call while keeping their phone numbers private.
-* [Remove Personally Identifiable Information (PII) API](/connect/reference/delete-pii): Removes PII for particular messages from 8x8 databases.
+* Remove Personally Identifiable Information (PII) API: Removes PII for particular messages from 8x8 databases — available for [SMS](/connect/reference/delete-sms-pii) and [Messaging Apps](/connect/reference/delete-chatapps-pii).
 
 ## **SMS Flooding Attacks**
 
@@ -74738,7 +74738,7 @@ Meta automatically reviews approved templates and may re-categorize them.
 
   - **By IP Address:** Do not allow the same IP address to make more than 5-10 requests per minute.
 
-- **PII Removal:** 8x8 provides a [PII Removal API](/connect/reference/delete-pii) that allows you to programmatically delete Personally Identifiable Information (message content, phone numbers) from 8x8's logs after a specified period to comply with your data retention policies.
+- **PII Removal:** 8x8 provides a [PII Removal API](/connect/reference/delete-chatapps-pii) that allows you to programmatically delete Personally Identifiable Information (message content, phone numbers) from 8x8's logs after a specified period to comply with your data retention policies.
 
 ## Legal & Regulatory Considerations
 
@@ -92823,6 +92823,70 @@ Delete a specific type of webhook
 
 ---
 
+## Remove Personally Identifiable Information (PII)
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Remove Personally Identifiable Information (PII)"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"delete"}
+  path={"/api/v1/subaccounts/{subAccountId}/messages/{umid}/pii"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+Remove Personally Identifiable Information (PII) for a particular Messaging Apps (Chat Apps) message from the 8x8 message logs.
+
+This endpoint covers both Messaging Apps (Chat Apps) and SMS; the host you call determines the channel. For SMS messages, see [Remove SMS Personally Identifiable Information (PII)](/connect/reference/delete-sms-pii).
+
+> **Warning**: A *umid* exists only in its own channel's log. Calling this host with an SMS *umid* returns `404 Message not found.` and the PII is **not** removed — do not treat that 404 as confirmation the data is gone.
+
+> **Note**: PII removal must be enabled on your account, otherwise the request returns `403`. Contact [8x8 support](mailto:cpaas-support@8x8.com) to enable it.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"subAccountId","in":"path","description":"You must replace *{subAccountId}* with the subaccountid that you want to use. By default this is generated once you signed up with a new account at [https://connect.8x8.com](https://connect.8x8.com).","required":true,"schema":{"maxLength":50,"minLength":3,"pattern":"^[A-Za-z0-9\\-._&]{3,50}$","type":"string"}},{"name":"umid","in":"path","description":"Unique message Id, generated by 8x8 API.","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={undefined}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"202":{"description":"Request to remove PII from message accepted and will be executed shortly. Also returned if the message was already redacted, so repeat requests are safe.","content":{}},"403":{"description":"Redact API is not enabled for this account","content":{"application/json":{"schema":{"title":"ErrorResponse","required":["code","errorId","timestamp"],"type":"object","properties":{"code":{"type":"integer","description":"Error code"},"message":{"type":"string","description":"Error description"},"errorId":{"type":"string","description":"Unique id of error. You can use it as reference when sending enquiries to 8x8 support","format":"uuid"},"timestamp":{"type":"string","description":"Data and time of the error occurence","format":"date-time"}},"description":"Response in case of error","example":{"code":1001,"message":"Provided subAccountId doesn't belongs to your account","errorId":"91b106f0-c0da-4aba-a43a-7af9c5893a80","timestamp":"2017-04-19T02:31:19.4297387+00:00"}},"example":{"code":1201,"message":"Redact API disabled for account 12345","errorId":"57c9a4b2-ece5-ea11-826a-00155d264ac1","timestamp":"2020-08-24T09:32:17.05Z"}}}},"404":{"description":"Message not found. The *umid* does not exist in this channel's message log. If the Redact API is not enabled for your account, the request returns `403` instead.","content":{"application/json":{"schema":{"title":"ErrorResponse","required":["code","errorId","timestamp"],"type":"object","properties":{"code":{"type":"integer","description":"Error code"},"message":{"type":"string","description":"Error description"},"errorId":{"type":"string","description":"Unique id of error. You can use it as reference when sending enquiries to 8x8 support","format":"uuid"},"timestamp":{"type":"string","description":"Data and time of the error occurence","format":"date-time"}},"description":"Response in case of error","example":{"code":1001,"message":"Provided subAccountId doesn't belongs to your account","errorId":"91b106f0-c0da-4aba-a43a-7af9c5893a80","timestamp":"2017-04-19T02:31:19.4297387+00:00"}},"example":{"code":1300,"message":"Message not found.","errorId":"57c9a4b2-ece5-ea11-826a-00155d264ac1","timestamp":"2020-08-24T09:32:17.05Z"}}}},"429":{"description":"Rate limiting quota exceeded error","content":{"application/json":{"schema":{"title":"ErrorResponse","required":["code","errorId","timestamp"],"type":"object","properties":{"code":{"type":"integer","description":"Error code"},"message":{"type":"string","description":"Error description"},"errorId":{"type":"string","description":"Unique id of error. You can use it as reference when sending enquiries to 8x8 support","format":"uuid"},"timestamp":{"type":"string","description":"Data and time of the error occurence","format":"date-time"}},"description":"Response in case of error","example":{"code":1001,"message":"Provided subAccountId doesn't belongs to your account","errorId":"91b106f0-c0da-4aba-a43a-7af9c5893a80","timestamp":"2017-04-19T02:31:19.4297387+00:00"}},"example":{"code":429,"message":"Quota exceeded. Please try again in 1 second(s).","errorId":"57c9a4b2-ece5-ea11-826a-00155d264ac1","timestamp":"2020-08-24T09:32:17.05Z"}}}}}}
+>
+  
+</StatusCodes>
+
+---
+
 ## Remove contacts from a group
 
 import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
@@ -92997,64 +93061,6 @@ Delete group
 
 ---
 
-## Remove Personally Identifiable Information (PII)
-
-import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
-import ParamsDetails from "@theme/ParamsDetails";
-import RequestSchema from "@theme/RequestSchema";
-import StatusCodes from "@theme/StatusCodes";
-import OperationTabs from "@theme/OperationTabs";
-import TabItem from "@theme/TabItem";
-import Heading from "@theme/Heading";
-
-<Heading
-  as={"h1"}
-  className={"openapi__heading"}
-  children={"Remove Personally Identifiable Information (PII)"}
->
-</Heading>
-
-<MethodEndpoint
-  method={"delete"}
-  path={"/api/v1/subaccounts/{subAccountId}/messages/{umid}/pii"}
-  context={"endpoint"}
->
-  
-</MethodEndpoint>
-
-Remove Personally Identifiable Information (PII) for particular message from 8x8 SMS database.
-
-<Heading
-  id={"request"}
-  as={"h2"}
-  className={"openapi-tabs__heading"}
-  children={"Request"}
->
-</Heading>
-
-<ParamsDetails
-  parameters={[{"name":"subAccountId","in":"path","description":"You must replace *{subAccountId}* with the subaccountid that you want to use. By default this is generated once you signed up with a new account at [https://connect.8x8.com](https://connect.8x8.com).","required":true,"schema":{"maxLength":50,"minLength":3,"pattern":"^[A-Za-z0-9\\-._&]{3,50}$","type":"string"}},{"name":"umid","in":"path","description":"Unique message Id, generated by 8x8 API.","required":true,"schema":{"type":"string"}}]}
->
-  
-</ParamsDetails>
-
-<RequestSchema
-  title={"Body"}
-  body={undefined}
->
-  
-</RequestSchema>
-
-<StatusCodes
-  id={undefined}
-  label={undefined}
-  responses={{"202":{"description":"Request to remove PII from message accepted and will be executed shortly.","content":{}},"404":{"description":"","content":{"*/*":{"schema":{"title":"ErrorResponse","required":["code","errorId","timestamp"],"type":"object","properties":{"code":{"type":"integer","description":"Error code"},"message":{"type":"string","description":"Error description"},"errorId":{"type":"string","description":"Unique id of error. You can use it as reference when sending enquiries to 8x8 support","format":"uuid"},"timestamp":{"type":"string","description":"Data and time of the error occurence","format":"date-time"}},"description":"Response in case of error","example":{"code":1001,"message":"Provided subAccountId doesn't belongs to your account","errorId":"91b106f0-c0da-4aba-a43a-7af9c5893a80","timestamp":"2017-04-19T02:31:19.4297387+00:00"}}},"application/json":{"example":{"code":1300,"message":"Message not found.","errorId":"57c9a4b2-ece5-ea11-826a-00155d264ac1","timestamp":"2020-08-24T09:32:17.05Z"}}}},"429":{"description":"Rate limiting quota exceeded error","content":{"*/*":{"schema":{"title":"ErrorResponse","required":["code","errorId","timestamp"],"type":"object","properties":{"code":{"type":"integer","description":"Error code"},"message":{"type":"string","description":"Error description"},"errorId":{"type":"string","description":"Unique id of error. You can use it as reference when sending enquiries to 8x8 support","format":"uuid"},"timestamp":{"type":"string","description":"Data and time of the error occurence","format":"date-time"}},"description":"Response in case of error","example":{"code":1001,"message":"Provided subAccountId doesn't belongs to your account","errorId":"91b106f0-c0da-4aba-a43a-7af9c5893a80","timestamp":"2017-04-19T02:31:19.4297387+00:00"}}},"application/json":{"example":{"code":429,"message":"Quota exceeded. Please try again in 1 second(s).","errorId":"c8a41b47-57bf-ea11-8273-00155d466a31","timestamp":"2020-07-06T07:07:00.30Z"}}}},"500":{"description":"Internal server error","content":{"*/*":{"schema":{"title":"ErrorResponse","required":["code","errorId","timestamp"],"type":"object","properties":{"code":{"type":"integer","description":"Error code"},"message":{"type":"string","description":"Error description"},"errorId":{"type":"string","description":"Unique id of error. You can use it as reference when sending enquiries to 8x8 support","format":"uuid"},"timestamp":{"type":"string","description":"Data and time of the error occurence","format":"date-time"}},"description":"Response in case of error","example":{"code":1001,"message":"Provided subAccountId doesn't belongs to your account","errorId":"91b106f0-c0da-4aba-a43a-7af9c5893a80","timestamp":"2017-04-19T02:31:19.4297387+00:00"}}},"application/json":{"example":{"code":2000,"message":"Internal server error","errorId":"db9dced4-3534-4d86-9d18-6b448af0d621","timestamp":"2018-07-02T09:42:38.8988997+00:00"}}}}}}
->
-  
-</StatusCodes>
-
----
-
 ## Delete recording push config
 
 import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
@@ -93165,6 +93171,70 @@ Delete single contact by id
   id={undefined}
   label={undefined}
   responses={{"204":{"description":"No Content"}}}
+>
+  
+</StatusCodes>
+
+---
+
+## Remove SMS Personally Identifiable Information (PII)
+
+import MethodEndpoint from "@theme/ApiExplorer/MethodEndpoint";
+import ParamsDetails from "@theme/ParamsDetails";
+import RequestSchema from "@theme/RequestSchema";
+import StatusCodes from "@theme/StatusCodes";
+import OperationTabs from "@theme/OperationTabs";
+import TabItem from "@theme/TabItem";
+import Heading from "@theme/Heading";
+
+<Heading
+  as={"h1"}
+  className={"openapi__heading"}
+  children={"Remove SMS Personally Identifiable Information (PII)"}
+>
+</Heading>
+
+<MethodEndpoint
+  method={"delete"}
+  path={"/api/v1/subaccounts/{subAccountId}/messages/{umid}/pii"}
+  context={"endpoint"}
+>
+  
+</MethodEndpoint>
+
+Remove Personally Identifiable Information (PII) for a particular message from the 8x8 message logs.
+
+This endpoint covers both SMS and Messaging Apps (Chat Apps); the host you call determines the channel. For Chat Apps messages, see [Remove Personally Identifiable Information (PII)](/connect/reference/delete-chatapps-pii).
+
+> **Warning**: A *umid* exists only in its own channel's log. Calling this host with a Messaging Apps *umid* returns `404 Message not found.` and the PII is **not** removed — do not treat that 404 as confirmation the data is gone.
+
+> **Note**: PII removal must be enabled on your account, otherwise the request returns `403`. Contact [8x8 support](mailto:cpaas-support@8x8.com) to enable it.
+
+<Heading
+  id={"request"}
+  as={"h2"}
+  className={"openapi-tabs__heading"}
+  children={"Request"}
+>
+</Heading>
+
+<ParamsDetails
+  parameters={[{"name":"subAccountId","in":"path","description":"You must replace *{subAccountId}* with the subaccountid that you want to use. By default this is generated once you signed up with a new account at [https://connect.8x8.com](https://connect.8x8.com).","required":true,"schema":{"maxLength":50,"minLength":3,"pattern":"^[A-Za-z0-9\\-._&]{3,50}$","type":"string"}},{"name":"umid","in":"path","description":"Unique message Id, generated by 8x8 API.","required":true,"schema":{"type":"string"}}]}
+>
+  
+</ParamsDetails>
+
+<RequestSchema
+  title={"Body"}
+  body={undefined}
+>
+  
+</RequestSchema>
+
+<StatusCodes
+  id={undefined}
+  label={undefined}
+  responses={{"202":{"description":"Request to remove PII from message accepted and will be executed shortly. Also returned if the message was already redacted, so repeat requests are safe.","content":{}},"403":{"description":"Redact API is not enabled for this account","content":{"application/json":{"schema":{"title":"ErrorResponse","required":["code","errorId","timestamp"],"type":"object","properties":{"code":{"type":"integer","description":"Error code"},"message":{"type":"string","description":"Error description"},"errorId":{"type":"string","description":"Unique id of error. You can use it as reference when sending enquiries to 8x8 support","format":"uuid"},"timestamp":{"type":"string","description":"Data and time of the error occurence","format":"date-time"}},"description":"Response in case of error","example":{"code":1001,"message":"Provided subAccountId doesn't belongs to your account","errorId":"91b106f0-c0da-4aba-a43a-7af9c5893a80","timestamp":"2017-04-19T02:31:19.4297387+00:00"}},"example":{"code":1201,"message":"Redact API disabled for account 12345","errorId":"57c9a4b2-ece5-ea11-826a-00155d264ac1","timestamp":"2020-08-24T09:32:17.05Z"}}}},"404":{"description":"Message not found. The *umid* does not exist in this channel's message log. If the Redact API is not enabled for your account, the request returns `403` instead.","content":{"*/*":{"schema":{"title":"ErrorResponse","required":["code","errorId","timestamp"],"type":"object","properties":{"code":{"type":"integer","description":"Error code"},"message":{"type":"string","description":"Error description"},"errorId":{"type":"string","description":"Unique id of error. You can use it as reference when sending enquiries to 8x8 support","format":"uuid"},"timestamp":{"type":"string","description":"Data and time of the error occurence","format":"date-time"}},"description":"Response in case of error","example":{"code":1001,"message":"Provided subAccountId doesn't belongs to your account","errorId":"91b106f0-c0da-4aba-a43a-7af9c5893a80","timestamp":"2017-04-19T02:31:19.4297387+00:00"}}},"application/json":{"example":{"code":1300,"message":"Message not found.","errorId":"57c9a4b2-ece5-ea11-826a-00155d264ac1","timestamp":"2020-08-24T09:32:17.05Z"}}}},"429":{"description":"Rate limiting quota exceeded error","content":{"*/*":{"schema":{"title":"ErrorResponse","required":["code","errorId","timestamp"],"type":"object","properties":{"code":{"type":"integer","description":"Error code"},"message":{"type":"string","description":"Error description"},"errorId":{"type":"string","description":"Unique id of error. You can use it as reference when sending enquiries to 8x8 support","format":"uuid"},"timestamp":{"type":"string","description":"Data and time of the error occurence","format":"date-time"}},"description":"Response in case of error","example":{"code":1001,"message":"Provided subAccountId doesn't belongs to your account","errorId":"91b106f0-c0da-4aba-a43a-7af9c5893a80","timestamp":"2017-04-19T02:31:19.4297387+00:00"}}},"application/json":{"example":{"code":429,"message":"Quota exceeded. Please try again in 1 second(s).","errorId":"c8a41b47-57bf-ea11-8273-00155d466a31","timestamp":"2020-07-06T07:07:00.30Z"}}}},"500":{"description":"Internal server error","content":{"*/*":{"schema":{"title":"ErrorResponse","required":["code","errorId","timestamp"],"type":"object","properties":{"code":{"type":"integer","description":"Error code"},"message":{"type":"string","description":"Error description"},"errorId":{"type":"string","description":"Unique id of error. You can use it as reference when sending enquiries to 8x8 support","format":"uuid"},"timestamp":{"type":"string","description":"Data and time of the error occurence","format":"date-time"}},"description":"Response in case of error","example":{"code":1001,"message":"Provided subAccountId doesn't belongs to your account","errorId":"91b106f0-c0da-4aba-a43a-7af9c5893a80","timestamp":"2017-04-19T02:31:19.4297387+00:00"}}},"application/json":{"example":{"code":2000,"message":"Internal server error","errorId":"db9dced4-3534-4d86-9d18-6b448af0d621","timestamp":"2018-07-02T09:42:38.8988997+00:00"}}}}}}
 >
   
 </StatusCodes>
