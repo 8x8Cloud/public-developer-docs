@@ -44882,7 +44882,7 @@ After a successful test, click the **Save Template** button and your webhook wil
 
 The 8x8 Messaging API enables you to define a fallback sequence, orchestrating message delivery across multiple channels such as WhatsApp, Viber, and SMS.
 
-Fallback configurations can be set at the subaccount level (contact your account manager for assistance) or specified per message via the [Messaging Apps Send API](/connect/reference/chatapps-send-api).
+Fallback configurations can be set at the subaccount level (contact your account manager for assistance) or specified per message via the [Messaging Apps Send API](/connect/reference/send-message).
 
 > 🚧 **Note**
 >
@@ -46685,7 +46685,7 @@ Whenever a message has a new delivery status associated with the delivery stage 
 >
 > You can configure your callback using [Webhooks Configuration API](/connect/reference/get-webhooks-2)
 
-You can also overwrite the default callback URL on a per-message / per-batch-of-message basis by specifying a different `dlrCallbackUrl` value in your API requests when sending a message or a batch of messages (see [Send API](/connect/reference/send-api-1))
+You can also overwrite the default callback URL on a per-message / per-batch-of-message basis by specifying a different `dlrCallbackUrl` value in your API requests when sending a message or a batch of messages (see [Send SMS](/connect/reference/send-sms-single) and [Send SMS batch](/connect/reference/send-many-sms))
 
 ### Retry logic
 
@@ -58534,8 +58534,8 @@ As per the 8x8 Voice API, you can choose from 3 types of voice messages:
 |------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------|
 | id         | Unique id of the step.                                                                                                                                                                                                                                                                                                                                                                                                                                          | string |
 | stepType   | Step type.                                                                                                                                                                                                                                                                                                                                                                                                                                                      | string |
-| inputs     | Inputs supported by Call step:  - subAccountId: Voice enabled subaccount id  - clientRequestId: Client message request id.  - action: Call action. Allowed actions are say, say&capture, playFile. Refer to [voice API documentation](/connect/reference/send-single-1) for more information.  - params: Call parameters. Call parameters supported by voice api as documented in [voice API](/connect/reference/send-single-1).  | object |
-| outputs         | Output properties supported by VoiceMessage step:  - response: Response received from the voice API. Refer to voice [API documentation](/connect/reference/send-single-1) for the exact response.                                                                                                                                                                                                                                                   | object |
+| inputs     | Inputs supported by Call step:  - subAccountId: Voice enabled subaccount id  - clientRequestId: Client message request id.  - action: Call action. Allowed actions are say, say&capture, playFile. Refer to [voice API documentation](/connect/reference/send-callflow) for more information.  - params: Call parameters. Call parameters supported by voice api as documented in [voice API](/connect/reference/send-callflow).  | object |
+| outputs         | Output properties supported by VoiceMessage step:  - response: Response received from the voice API. Refer to voice [API documentation](/connect/reference/send-callflow) for the exact response.                                                                                                                                                                                                                                                   | object |
 | nextStepId | Step id of the next step to execute (Optional). If a next step id is not specified, workflow will terminate after this step.                                                                                                                                                                                                                                                                                                                                    | string |
 
 **Wait For DTMF** :
@@ -58572,7 +58572,7 @@ correlationId is chosen based on clientRequestId (if present) or the uid in the 
 | id             | Unique id of the step.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | string |
 | stepType       | Step type.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | string |
 | inputs         | Inputs supported by WaitForDTMF step:  - dtmfRequestId: A unique identifier to correlate the DTMF response with DTMF request.  - timeout: Wait timeout. If the user does not reply within this timespan, workflow continues to next step. Timeout parameter is optional. If not set, a system level default (usually one day) is used. Accepts a string in the format of “d.HH:mm:ss“. If you omit the “HH:mm:ss“ part, timespan is interpreted as days. Examples: 1. “duration“: “1.6:30:15“ indicates 1 day, 6 hours, 30 minutes and 15 seconds. 2. “duration“: “00:30:00“ indicates 30 minutes. 3. “duration“: “5“ indicates 5 days.  | object |
-| outputs        | Output properties supported by WaitForDTMF step:  - dtmfData: DTMF response received from the voice API. Refer to [voice API documentation](/connect/reference/send-single-1) for the exact response.                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | object |
+| outputs        | Output properties supported by WaitForDTMF step:  - dtmfData: DTMF response received from the voice API. Refer to [voice API documentation](/connect/reference/send-callflow) for the exact response.                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | object |
 | selectNextStep | Step selector for various outcomes. (Alternatively, you can use nextStepId and point to a branch step and work from there.)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | string |
 
 ---
@@ -60966,7 +60966,7 @@ At the end of the section, we will generate a curl command to generate an SMS co
 ##### Remarks
 
 * We are going to send a POST request to the Mobile Verification API - Code Generation endpoint.
-* As detailed in the [documentation](/connect/reference/verification-api), the URL is defined by the following pattern: `https://verify.8x8.com/api/v2/subaccounts/{subAccountId}/sessions`
+* As detailed in the [documentation](/connect/reference/verify-request-v-2), the URL is defined by the following pattern: `https://verify.8x8.com/api/v2/subaccounts/{subAccountId}/sessions`
 
 ##### Tutorial URL
 
@@ -61019,7 +61019,7 @@ curl -i -X "POST" https://verify.8x8.com/api/v2/subaccounts/acme_corp/sessions
 #### III. Preparing the request data payload
 
 * The API expects to receive a structured request containing the SMS data in a specific format.
-* As detailed in the [documentation](/sms/API-Reference/mobile-verification-api/send-otp), the data that we have to submit should be a JSON object containing at least a **destination** field. Let's keep it simple and add a brand name as well as a country code since our destination phone number is in the national format (as opposed to the international format):
+* As detailed in the [documentation](/connect/reference/verify-request-v-2), the data that we have to submit should be a JSON object containing at least a **destination** field. Let's keep it simple and add a brand name as well as a country code since our destination phone number is in the national format (as opposed to the international format):
 
 *Example of JSON object:*
 
@@ -61084,7 +61084,7 @@ curl -i -X "POST" https://verify.8x8.com/api/v2/subaccounts/acme_corp/sessions -
   * **attempt**: this counter shows how many unsuccessful attempts have been made to verify this code
   * **expiresAt**: this is the timestamp that indicates when the code will expire
   * **retryAfter**: this timestamp indicates when the system will allow sending another SMS if a new request is sent
-* For more information, check the dedicated section of the [API documentation](/sms/API-Reference/mobile-verification-api/send-otp), in the "Response" section
+* For more information, check the dedicated section of the [API documentation](/connect/reference/verify-request-v-2), in the "Response" section
 
 ### Part 2: Verifying a code received using the Mobile Verification API - Code Validation method
 
@@ -61099,7 +61099,7 @@ Here below are the elements from the part 1 that are going to be used in this pa
 
 #### Request URL
 
-According to the [documentation](/sms/API-Reference/mobile-verification-api/verify-otp), the 8x8 Mobile Verification - Code Validation method is much simpler to use: it simply expects a **GET request** sent to a URL built using 2 different parameters:
+According to the [documentation](/connect/reference/code-validation-v-2), the 8x8 Mobile Verification - Code Validation method is much simpler to use: it simply expects a **GET request** sent to a URL built using 2 different parameters:
 
 * **the subaccountid:** *acme_corp*
 * **the sessionID returned by the API during part 1:** *7c1137e8fb1ceb11827c00155dc319db*
@@ -73274,7 +73274,7 @@ The customer owns two controls, plus one route:
 ## Webhook migration guide
 
 
-The Webhook configuration API is available for [SMS](/connect/reference/webhook-configuration-api-sms) and for [Chat Apps] ([/connect/reference/get-webhooks-2](/connect/reference/get-webhooks-2)).
+The Webhook configuration API is available for [SMS](/connect/reference/get-webhooks-2) and for [Chat Apps](/connect/reference/get-webhooks-1).
 
 This allows you to manage your webhooks and to receive the object documented [here](/connect/docs/webhook-object-structure) such as your Delivery Receipts and Inbound Messages.
 

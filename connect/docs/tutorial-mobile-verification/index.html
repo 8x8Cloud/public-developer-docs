@@ -12,7 +12,7 @@
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,400i,700">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&display=swap"><link rel="stylesheet" href="/assets/css/styles.82438435.css">
-<script src="/assets/js/runtime~main.6478d341.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.1a9f0d98.js" defer="defer"></script>
 <script src="/assets/js/main.daffa4b7.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -77,7 +77,7 @@
 <h5 class="anchor anchorWithStickyNavbar_LWe7" id="remarks">Remarks<a href="#remarks" class="hash-link" aria-label="Direct link to Remarks" title="Direct link to Remarks" translate="no">​</a></h5>
 <ul>
 <li>We are going to send a POST request to the Mobile Verification API - Code Generation endpoint.</li>
-<li>As detailed in the <a href="/connect/reference/verification-api">documentation</a>, the URL is defined by the following pattern: <code>https://verify.8x8.com/api/v2/subaccounts/{subAccountId}/sessions</code></li>
+<li>As detailed in the <a href="/connect/reference/verify-request-v-2">documentation</a>, the URL is defined by the following pattern: <code>https://verify.8x8.com/api/v2/subaccounts/{subAccountId}/sessions</code></li>
 </ul>
 <h5 class="anchor anchorWithStickyNavbar_LWe7" id="tutorial-url">Tutorial URL<a href="#tutorial-url" class="hash-link" aria-label="Direct link to Tutorial URL" title="Direct link to Tutorial URL" translate="no">​</a></h5>
 <ul>
@@ -145,7 +145,7 @@
 <h4 class="anchor anchorWithStickyNavbar_LWe7" id="iii-preparing-the-request-data-payload">III. Preparing the request data payload<a href="#iii-preparing-the-request-data-payload" class="hash-link" aria-label="Direct link to III. Preparing the request data payload" title="Direct link to III. Preparing the request data payload" translate="no">​</a></h4>
 <ul>
 <li>The API expects to receive a structured request containing the SMS data in a specific format.</li>
-<li>As detailed in the <a href="/sms/API-Reference/mobile-verification-api/send-otp">documentation</a>, the data that we have to submit should be a JSON object containing at least a <strong>destination</strong> field. Let&#x27;s keep it simple and add a brand name as well as a country code since our destination phone number is in the national format (as opposed to the international format):</li>
+<li>As detailed in the <a href="/connect/reference/verify-request-v-2">documentation</a>, the data that we have to submit should be a JSON object containing at least a <strong>destination</strong> field. Let&#x27;s keep it simple and add a brand name as well as a country code since our destination phone number is in the national format (as opposed to the international format):</li>
 </ul>
 <p><em>Example of JSON object:</em></p>
 <div class="language-json codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-json codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token punctuation" style="color:#393A34">{</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;destination&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;98765432&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">  </span><span class="token property" style="color:#36acaa">&quot;country&quot;</span><span class="token operator" style="color:#393A34">:</span><span class="token plain"> </span><span class="token string" style="color:#e3116c">&quot;SG&quot;</span><span class="token punctuation" style="color:#393A34">,</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token punctuation" style="color:#393A34">}</span><span class="token plain"></span><br></span><span class="token-line" style="color:#393A34"><span class="token plain" style="display:inline-block"></span><br></span></code></pre></div></div>
@@ -182,7 +182,7 @@
 <li><strong>retryAfter</strong>: this timestamp indicates when the system will allow sending another SMS if a new request is sent</li>
 </ul>
 </li>
-<li>For more information, check the dedicated section of the <a href="/sms/API-Reference/mobile-verification-api/send-otp">API documentation</a>, in the &quot;Response&quot; section</li>
+<li>For more information, check the dedicated section of the <a href="/connect/reference/verify-request-v-2">API documentation</a>, in the &quot;Response&quot; section</li>
 </ul>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="part-2-verifying-a-code-received-using-the-mobile-verification-api---code-validation-method">Part 2: Verifying a code received using the Mobile Verification API - Code Validation method<a href="#part-2-verifying-a-code-received-using-the-mobile-verification-api---code-validation-method" class="hash-link" aria-label="Direct link to Part 2: Verifying a code received using the Mobile Verification API - Code Validation method" title="Direct link to Part 2: Verifying a code received using the Mobile Verification API - Code Validation method" translate="no">​</a></h3>
 <p>So our user received successfully his SMS containing the code required to verify his mobile phone number (<em>see [Part 1 - IV]</em>).</p>
@@ -194,7 +194,7 @@
 <li><strong>code</strong> = <em>5612</em></li>
 </ul>
 <h4 class="anchor anchorWithStickyNavbar_LWe7" id="request-url">Request URL<a href="#request-url" class="hash-link" aria-label="Direct link to Request URL" title="Direct link to Request URL" translate="no">​</a></h4>
-<p>According to the <a href="/sms/API-Reference/mobile-verification-api/verify-otp">documentation</a>, the 8x8 Mobile Verification - Code Validation method is much simpler to use: it simply expects a <strong>GET request</strong> sent to a URL built using 2 different parameters:</p>
+<p>According to the <a href="/connect/reference/code-validation-v-2">documentation</a>, the 8x8 Mobile Verification - Code Validation method is much simpler to use: it simply expects a <strong>GET request</strong> sent to a URL built using 2 different parameters:</p>
 <ul>
 <li><strong>the subaccountid:</strong> <em>acme_corp</em></li>
 <li><strong>the sessionID returned by the API during part 1:</strong> <em>7c1137e8fb1ceb11827c00155dc319db</em></li>

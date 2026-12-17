@@ -12,7 +12,7 @@
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,400i,700">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700&display=swap"><link rel="stylesheet" href="/assets/css/styles.82438435.css">
-<script src="/assets/js/runtime~main.6478d341.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.1a9f0d98.js" defer="defer"></script>
 <script src="/assets/js/main.daffa4b7.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -26,7 +26,7 @@
 <p>📘</p>
 <p>You can configure your callback using <a href="/connect/reference/get-webhooks-2">Webhooks Configuration API</a></p>
 </blockquote>
-<p>You can also overwrite the default callback URL on a per-message / per-batch-of-message basis by specifying a different <code>dlrCallbackUrl</code> value in your API requests when sending a message or a batch of messages (see <a href="/connect/reference/send-api-1">Send API</a>)</p>
+<p>You can also overwrite the default callback URL on a per-message / per-batch-of-message basis by specifying a different <code>dlrCallbackUrl</code> value in your API requests when sending a message or a batch of messages (see <a href="/connect/reference/send-sms-single">Send SMS</a> and <a href="/connect/reference/send-many-sms">Send SMS batch</a>)</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="retry-logic">Retry logic<a href="#retry-logic" class="hash-link" aria-label="Direct link to Retry logic" title="Direct link to Retry logic" translate="no">​</a></h3>
 <p>In case of connection error/timeout or HTTP response code 4XX or 5XX, there will be multiple retry attempts with progressive intervals: 1, 10, 30, 90 sec.</p>
 <h3 class="anchor anchorWithStickyNavbar_LWe7" id="delivery-receipt---validity-period">Delivery Receipt - Validity Period<a href="#delivery-receipt---validity-period" class="hash-link" aria-label="Direct link to Delivery Receipt - Validity Period" title="Direct link to Delivery Receipt - Validity Period" translate="no">​</a></h3>
