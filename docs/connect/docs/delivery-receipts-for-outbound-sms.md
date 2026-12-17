@@ -8,7 +8,7 @@ Whenever a message has a new delivery status associated with the delivery stage 
 >
 > You can configure your callback using [Webhooks Configuration API](/connect/reference/get-webhooks-2)
 
-You can also overwrite the default callback URL on a per-message / per-batch-of-message basis by specifying a different `dlrCallbackUrl` value in your API requests when sending a message or a batch of messages (see [Send API](/connect/reference/send-api-1))
+You can also overwrite the default callback URL on a per-message / per-batch-of-message basis by specifying a different `dlrCallbackUrl` value in your API requests when sending a message or a batch of messages (see [Send SMS](/connect/reference/send-sms-single) and [Send SMS batch](/connect/reference/send-many-sms))
 
 ### Retry logic
 

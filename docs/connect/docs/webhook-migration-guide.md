@@ -1,6 +1,6 @@
 # Webhook migration guide
 
-The Webhook configuration API is available for [SMS](/connect/reference/webhook-configuration-api-sms) and for [Chat Apps] ([/connect/reference/get-webhooks-2](/connect/reference/get-webhooks-2)).
+The Webhook configuration API is available for [SMS](/connect/reference/get-webhooks-2) and for [Chat Apps](/connect/reference/get-webhooks-1).
 
 This allows you to manage your webhooks and to receive the object documented [here](/connect/docs/webhook-object-structure) such as your Delivery Receipts and Inbound Messages.
 

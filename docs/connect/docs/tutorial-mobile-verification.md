@@ -74,7 +74,7 @@ At the end of the section, we will generate a curl command to generate an SMS co
 ##### Remarks
 
 * We are going to send a POST request to the Mobile Verification API - Code Generation endpoint.
-* As detailed in the [documentation](/connect/reference/verification-api), the URL is defined by the following pattern: `https://verify.8x8.com/api/v2/subaccounts/{subAccountId}/sessions`
+* As detailed in the [documentation](/connect/reference/verify-request-v-2), the URL is defined by the following pattern: `https://verify.8x8.com/api/v2/subaccounts/{subAccountId}/sessions`
 
 ##### Tutorial URL
 
@@ -127,7 +127,7 @@ curl -i -X "POST" https://verify.8x8.com/api/v2/subaccounts/acme_corp/sessions
 #### III. Preparing the request data payload
 
 * The API expects to receive a structured request containing the SMS data in a specific format.
-* As detailed in the [documentation](/sms/API-Reference/mobile-verification-api/send-otp), the data that we have to submit should be a JSON object containing at least a **destination** field. Let's keep it simple and add a brand name as well as a country code since our destination phone number is in the national format (as opposed to the international format):
+* As detailed in the [documentation](/connect/reference/verify-request-v-2), the data that we have to submit should be a JSON object containing at least a **destination** field. Let's keep it simple and add a brand name as well as a country code since our destination phone number is in the national format (as opposed to the international format):
 
 *Example of JSON object:*
 
@@ -192,7 +192,7 @@ curl -i -X "POST" https://verify.8x8.com/api/v2/subaccounts/acme_corp/sessions -
   * **attempt**: this counter shows how many unsuccessful attempts have been made to verify this code
   * **expiresAt**: this is the timestamp that indicates when the code will expire
   * **retryAfter**: this timestamp indicates when the system will allow sending another SMS if a new request is sent
-* For more information, check the dedicated section of the [API documentation](/sms/API-Reference/mobile-verification-api/send-otp), in the "Response" section
+* For more information, check the dedicated section of the [API documentation](/connect/reference/verify-request-v-2), in the "Response" section
 
 ### Part 2: Verifying a code received using the Mobile Verification API - Code Validation method
 
@@ -207,7 +207,7 @@ Here below are the elements from the part 1 that are going to be used in this pa
 
 #### Request URL
 
-According to the [documentation](/sms/API-Reference/mobile-verification-api/verify-otp), the 8x8 Mobile Verification - Code Validation method is much simpler to use: it simply expects a **GET request** sent to a URL built using 2 different parameters:
+According to the [documentation](/connect/reference/code-validation-v-2), the 8x8 Mobile Verification - Code Validation method is much simpler to use: it simply expects a **GET request** sent to a URL built using 2 different parameters:
 
 * **the subaccountid:** *acme_corp*
 * **the sessionID returned by the API during part 1:** *7c1137e8fb1ceb11827c00155dc319db*

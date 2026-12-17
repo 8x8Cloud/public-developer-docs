@@ -2,7 +2,7 @@
 
 The 8x8 Messaging API enables you to define a fallback sequence, orchestrating message delivery across multiple channels such as WhatsApp, Viber, and SMS.
 
-Fallback configurations can be set at the subaccount level (contact your account manager for assistance) or specified per message via the [Messaging Apps Send API](/connect/reference/chatapps-send-api).
+Fallback configurations can be set at the subaccount level (contact your account manager for assistance) or specified per message via the [Messaging Apps Send API](/connect/reference/send-message).
 
 > 🚧 **Note**
 >
