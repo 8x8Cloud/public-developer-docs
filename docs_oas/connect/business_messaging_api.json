@@ -3597,7 +3597,79 @@
                                 "buttons": {
                                   "type": "array",
                                   "items": {
-                                    "$ref": "#/paths/~1api~1v1~1accounts~1%7BaccountId%7D~1channels~1%7BchannelId%7D~1templates/post/requestBody/content/application~1json/schema/properties/components/items/properties/buttons/items"
+                                    "type": "object",
+                                    "description": "The parameters related to the button component",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "enum": [
+                                          "PHONE_NUMBER",
+                                          "URL",
+                                          "QUICK_REPLY",
+                                          "OTP",
+                                          "COPY_CODE",
+                                          "FLOW",
+                                          "VOICE_CALL",
+                                          "REQUEST_CONTACT_INFO"
+                                        ],
+                                        "description": "Button type"
+                                      },
+                                      "text": {
+                                        "type": "string",
+                                        "description": "The text to be displayed on the button (except `VOICE_CALL`, where it is optional).",
+                                        "minLength": 1,
+                                        "maxLength": 20
+                                      },
+                                      "phoneNumber": {
+                                        "type": "string",
+                                        "description": "Required for type \"PHONE_NUMBER\".\n\nThe phone number that will be called on clicking the button."
+                                      },
+                                      "url": {
+                                        "type": "string",
+                                        "description": "Required for type \"URL\".\n\nThe URL that will be visited on clicking the button\nVariables can be used to create dynamic links.",
+                                        "format": "uri",
+                                        "example": "https://website.com/{{1}}"
+                                      },
+                                      "example": {
+                                        "type": "array",
+                                        "description": "To help WhatsApp moderators during the review and approval process, you can include example data. This can help WhatsApp understand what kind of message you plan to send and showcase the customer experience.\n\nFor example, you could include an image that could represent a customer's profile picture to personalize the experience.\n\nMake sure these are examples and do not include any confidential or personal information.",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "flow_id": {
+                                        "type": "string",
+                                        "description": "Required for type \"FLOW\".\n\nThe ID of the WhatsApp Flow to launch when the button is clicked.",
+                                        "example": "859504979861628"
+                                      },
+                                      "flow_action": {
+                                        "type": "string",
+                                        "description": "Optional for type \"FLOW\".\n\nThe action to perform when launching the flow. Defaults to \"navigate\" if not provided.",
+                                        "enum": [
+                                          "navigate",
+                                          "data_exchange"
+                                        ],
+                                        "default": "navigate",
+                                        "example": "navigate"
+                                      },
+                                      "navigate_screen": {
+                                        "type": "string",
+                                        "description": "Optional for type \"FLOW\".\n\nThe screen ID to navigate to when launching the flow. Used when flowAction is \"navigate\". Defaults to \"FIRST_ENTRY_SCREEN\" if not provided.",
+                                        "default": "FIRST_ENTRY_SCREEN",
+                                        "example": "RECOMMEND"
+                                      },
+                                      "ttl_minutes": {
+                                        "type": "integer",
+                                        "description": "Optional property for type \"VOICE_CALL\" only.\n\nThe time-to-live in minutes for the voice call button. If provided, must be between 1440 mins (1 day) and 43200 mins (30 days), inclusive.",
+                                        "minimum": 1440,
+                                        "maximum": 43200,
+                                        "example": 1440
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "text"
+                                    ]
                                   }
                                 },
                                 "example": {
@@ -3930,7 +4002,7 @@
                                 "format": "uri",
                                 "example": "https://website.com/{{1}}"
                               },
-                              "example": {
+                              "examples": {
                                 "type": "array",
                                 "description": "To help WhatsApp moderators during the review and approval process, you can include example data. This can help WhatsApp understand what kind of message you plan to send and showcase the customer experience.\n\nFor example, you could include an image that could represent a customer's profile picture to personalize the experience.\n\nMake sure these are examples and do not include any confidential or personal information.",
                                 "items": {
@@ -4060,7 +4132,7 @@
                                       "format": "uri",
                                       "example": "https://website.com/{{1}}"
                                     },
-                                    "example": {
+                                    "examples": {
                                       "type": "array",
                                       "description": "To help WhatsApp moderators during the review and approval process, you can include example data. This can help WhatsApp understand what kind of message you plan to send and showcase the customer experience.\n\nFor example, you could include an image that could represent a customer's profile picture to personalize the experience.\n\nMake sure these are examples and do not include any confidential or personal information.",
                                       "items": {
