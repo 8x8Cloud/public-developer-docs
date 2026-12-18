@@ -48,7 +48,7 @@ WhatsApp Templates can be created using the **Create new template** button in th
 >
 >
 
-![image](../images/619ec84-image.png)
+![The New message template form in Connect, with the Message validity period setting between Footer and Buttons](../images/whatsapp-template-create-form.png)
 
 The fields that are available are:
 
@@ -63,6 +63,7 @@ The fields that are available are:
 | Header | Message Header which can be appended before the body of the message.  |
 | Body | The body of the message.<br>By default the message is sent as is with the content provided. For example if the body is "Hello Customer" then the message will be sent exactly as written.<br>For dynamic content, you can use bracketed numbers such as `{{1}}` `{{2}}` to represent dynamic content that can be substituted into the message template. This is useful when using the message template as a part of an API call so that you can dynamically substitute.<br>For example you may have a template such as "Hello `{{1}}`, Your code is `{{2}}`" where in your API call you can provide "Chris" for `{{1}}` and "100" for `{{2}}` so the final message will be "Hello Chris, Your code is 100". |
 | Footer | Small text appended to the bottom of a message. |
+| Message validity period | How long WhatsApp keeps trying to deliver a message sent from the template. If the message is not delivered in that time, WhatsApp drops it. It is off by default, and the WhatsApp default applies: 10 minutes for Authentication, 30 days for Utility and Marketing. To set your own, turn on **Set a custom validity period** and enter a whole number and a unit within the category's range:<br>- Authentication: 30 seconds to 15 minutes<br>- Utility: 30 seconds to 12 hours<br>- Marketing: 12 hours to 30 days<br>Duplicating a template copies its validity period. See [WhatsApp Template Validity Period (TTL)](/connect/docs/guide-whatsapp-template-validity-period-ttl). |
 | Buttons | Used in certain types of message to specify two message types:<br>- Call to Action<br>- Quick Reply<br>- OTP |
 
 Once you submit the message for approval, you can use the existing template page to check on it's status and whether it is approved an able to be used with your WhatsApp Sender ID through 8x8.
